@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "eedde39a9ae01aad80ba",
+  "position": {
+    "x": 9.6930686040182685,
+    "y": 0,
+    "z": 0,
+    "height": 155.73530223789351,
+    "width": 812.92535359033218,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Zakazky"
+                        }
+                      },
+                      "Property": "typ_cinnosti"
+                    }
+                  },
+                  "Function": 2
+                }
+              },
+              "queryRef": "Zakazky.typ_cinnosti",
+              "nativeQueryRef": "Počet pro: typ_cinnosti"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Zakazky"
+                    }
+                  },
+                  "Property": "typ_cinnosti"
+                }
+              },
+              "queryRef": "Zakazky.typ_cinnosti1",
+              "nativeQueryRef": "typ_cinnosti"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Zakazky"
+                      }
+                    },
+                    "Property": "typ_cinnosti"
+                  }
+                },
+                "Function": 2
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "b517ab0c607aa67849c1",
+  "position": {
+    "x": 0,
+    "y": 179.66858009314416,
+    "z": 2000,
+    "height": 363.77342142315609,
+    "width": 683.18423047763463,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "skutečnost_agr (2)"
+                    }
+                  },
+                  "Property": "Účet"
+                }
+              },
+              "queryRef": "skutečnost_agr (2).Účet",
+              "nativeQueryRef": "Účet"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "skutečnost_agr (2)"
+                    }
+                  },
+                  "Property": "CisloUcet"
+                }
+              },
+              "queryRef": "Sum(skutečnost_agr (2).CisloUcet)",
+              "nativeQueryRef": "CisloUcet"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "skutečnost_agr (2)"
+                        }
+                      },
+                      "Property": "SumaCastkaZust"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(skutečnost_agr (2).SumaCastkaZust)",
+              "nativeQueryRef": "Součet hodnot: SumaCastkaZust"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "35adb52b61780cc61215",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "skutečnost_agr (2)"
+              }
+            },
+            "Property": "Spolecnost"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "s",
+              "Entity": "skutečnost_agr (2)",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "s"
+                          }
+                        },
+                        "Property": "Spolecnost"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'ASC'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "14d74a78a60c1135a09c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "skutečnost_agr (2)"
+              }
+            },
+            "Property": "Rok-Mesic"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "s",
+              "Entity": "skutečnost_agr (2)",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "s"
+                          }
+                        },
+                        "Property": "Rok-Mesic"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'2026-01'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

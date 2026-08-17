@@ -1,0 +1,40 @@
+table spolecnosti
+	lineageTag: 281ca6db-94a0-432f-86d3-602953efb62f
+
+	column Databaze
+		dataType: string
+		lineageTag: 93bb801b-fdda-4852-a421-732c31767d92
+		summarizeBy: none
+		sourceColumn: Databaze
+
+		annotation SummarizationSetBy = Automatic
+
+	column Spolecnost
+		dataType: string
+		lineageTag: 83307f14-761f-40d3-8974-8b9314904446
+		summarizeBy: none
+		sourceColumn: Spolecnost
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zkratka_TAS
+		dataType: string
+		lineageTag: 4067d570-369a-4b43-b511-6ea50aad6420
+		summarizeBy: none
+		sourceColumn: Zkratka_TAS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition spolecnosti = m
+		mode: import
+		source =
+				let
+				    Zdroj = Sql.Database("10.211.12.85\NOE", "pbi_zdroj"),
+				    dbo_spolecnosti = Zdroj{[Schema="dbo",Item="spolecnosti"]}[Data]
+				in
+				    dbo_spolecnosti
+
+	annotation PBI_NavigationStepName = Navigace
+
+	annotation PBI_ResultType = Table
+

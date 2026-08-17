@@ -1,0 +1,187 @@
+table Metriky
+	lineageTag: 0699ffbd-4cdb-4c3f-ab4a-5debaa970de4
+
+	measure Dotace =
+			
+			CALCULATE(
+			    [Základ],
+			    'Účty'[Kategorie 1] = "Výnosy (dotace) celkem"
+			)
+		lineageTag: e8749404-0a8f-4226-890f-c28d9b557690
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Přidaná hodnota' =
+			
+			[Výnosy] - [Materiál] - [Subdodávky]
+		lineageTag: dcb74090-0165-4f8b-a467-d265943e9a2f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Skutecnost Uzavreny Mesic' =
+			
+			VAR LastClosedMonth = EOMONTH(TODAY(), -2)
+			RETURN
+			CALCULATE(
+			    SUM('skutečnost_agr'[Částka]),
+			    FILTER(
+			        ALL('Kalendář_budget'),
+			        YEAR('Kalendář_budget'[Date]) = YEAR(LastClosedMonth)
+			            && MONTH('Kalendář_budget'[Date]) = MONTH(LastClosedMonth)
+			    )
+			)
+		lineageTag: f2264b73-0017-4953-ba91-80e1f3b17f04
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Budget Uzavreny Mesic' =
+			
+			VAR LastClosedMonth = EOMONTH(TODAY(), -2)
+			RETURN
+			CALCULATE(
+			    SUM(Budget[Částka]),
+			    FILTER(
+			        ALL('Kalendář_budget'),
+			        YEAR('Kalendář_budget'[Date]) = YEAR(LastClosedMonth)
+			            && MONTH('Kalendář_budget'[Date]) = MONTH(LastClosedMonth)
+			    )
+			)
+		lineageTag: d5cdfe3f-36db-451d-84a6-6bccc2065806
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Rozdil Uzavreny mesic' = [Skutecnost Uzavreny Mesic] - [Budget Uzavreny Mesic]
+		formatString: #,0.00\ "Kč";-#,0.00\ "Kč";#,0.00\ "Kč"
+		lineageTag: 657c7942-0801-4b4b-ab04-637d3e951ff6
+
+		annotation PBI_FormatHint = {"currencyCulture":"cs-CZ"}
+
+	measure 'Budget YTD' =
+			
+			VAR LastClosedMonth = EOMONTH(TODAY(), -2)
+			VAR StartOfYearDate = DATE(YEAR(LastClosedMonth), 1, 1)
+			RETURN
+			CALCULATE(
+			    SUM('Budget'[Částka]),
+			    FILTER(
+			        ALL('Kalendář_budget'),
+			        'Kalendář_budget'[Date] >= StartOfYearDate
+			            && 'Kalendář_budget'[Date] <= LastClosedMonth
+			    )
+			)
+		formatString: #,0
+		lineageTag: 370017fb-a94b-413b-b493-39899b78eea4
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Skutečnost YTD' =
+			
+			VAR LastClosedMonth = EOMONTH(TODAY(), -2)
+			VAR StartOfYearDate = DATE(YEAR(LastClosedMonth), 1, 1)
+			RETURN
+			CALCULATE(
+			    SUM('skutečnost_agr'[Částka]),
+			    FILTER(
+			        ALL('Kalendář_budget'),
+			        'Kalendář_budget'[Date] >= StartOfYearDate
+			            && 'Kalendář_budget'[Date] <= LastClosedMonth
+			    )
+			)
+		formatString: #,0
+		lineageTag: 07f2e917-a697-4e7f-b412-5fa96a0640a0
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Rozdil YTD' = [Skutečnost YTD] - [Budget YTD]
+		formatString: #,0
+		lineageTag: 3e949dca-3efc-4e40-8a33-12da9951eeea
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Odchylka YTD %' =
+			
+			DIVIDE(
+			    [Rozdil YTD],
+			    [Budget YTD]
+			)
+		formatString: #,0.0\ %;-#,0.0\ %;#,0.0\ %
+		lineageTag: 08629c68-d50e-4266-a826-782b63a2fc2a
+
+	measure 'Trend Ikona' =
+			
+			SWITCH(
+			    TRUE(),
+			    [Odchylka YTD %] >= 0.05, "↗",
+			    [Odchylka YTD %] <= -0.05, "↘",
+			    "→"
+			)
+		lineageTag: 9a110ff4-d6e5-4840-8757-dbd8f335a7cb
+
+	measure Budget =
+			
+			SUM(Budget[Částka])
+		formatString: #,0
+		lineageTag: 75c7fe20-5e6f-4b30-b52f-2b85a819ae07
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Skutečnost =
+			
+			SUM('skutečnost_agr'[Částka])
+		formatString: #,0
+		lineageTag: 1fb7895e-9989-47e0-925b-8a866bc21bce
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure rozdíl = [Skutečnost] -  [Budget]
+		formatString: #,0
+		lineageTag: cf88f0af-ca22-464c-b664-9d4c1bacd059
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Posledni Mesic' =
+			
+			VAR MaxPoradi =
+			    MAX('Kalendář_budget'[Číslo měsíce])
+			
+			RETURN
+			CALCULATE(
+			    MAX('Kalendář_budget'[Měsíc rok]),
+			    FILTER(
+			        ALL('Kalendář_budget'),
+			        'Kalendář_budget'[Číslo měsíce] = MaxPoradi
+			    )
+			)
+		lineageTag: f72fda79-21da-4a45-a062-2fadbaaa6af0
+
+	measure 'Odchylka UM %' =
+			
+			DIVIDE(
+			    [Rozdil Uzavreny mesic],
+			    [Budget Uzavreny Mesic]
+			)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: a3d5a8e7-a7cf-4c4f-b5d7-4f2be1c53d5f
+
+	measure 'Rozdil YTD Kč' = [Skutečnost YTD] - [Budget YTD]
+		formatString: #,0.00\ "Kč";-#,0.00\ "Kč";#,0.00\ "Kč"
+		lineageTag: 680a446a-fe33-4aac-88e3-7c0a6fa646e8
+
+		annotation PBI_FormatHint = {"currencyCulture":"cs-CZ"}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 318d6db2-b565-4e8d-812e-f55773fcaca6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metriky = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = db9f5e56ca8d457493020d330b550e42
+

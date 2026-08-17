@@ -1,0 +1,32 @@
+table Názvy_nadpisy
+	isHidden
+	lineageTag: aa165cb3-755d-4d20-8659-5e5d4c625e9c
+
+	measure 'Nazev odchylka' =
+			
+			"Odchylka za " & [Posledni Mesic]
+		isHidden
+		lineageTag: 89dae1e8-a1a1-48b2-a16f-ed891bb2c131
+
+	measure 'Nazev Rozdilu' =
+			
+			"Rozdíl za " & [Posledni Mesic]
+		isHidden
+		lineageTag: d8e5fa86-1782-4efa-874c-688ce1db900b
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 8a2781ce-403f-4c31-926e-485a163cf995
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Názvy_nadpisy = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = fb3ae053a82b491daa8aaab9ded01c9a
+

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "9083f957d5b74270a797",
+  "position": {
+    "x": 0.9966906754915319,
+    "y": 2.9900720264745959,
+    "z": 4000,
+    "height": 149.50360132372978,
+    "width": 1278.7541366556354,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Skupina 1",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F9F9F9'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "isHidden": true
+}

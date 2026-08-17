@@ -1,0 +1,84 @@
+table Budget
+	lineageTag: 57f4e111-3d7c-4c27-a207-92b5579d1b0a
+
+	column Rok-měsíc
+		dataType: string
+		lineageTag: 09a2d6dd-a304-4a36-9aac-3556d8667d9a
+		summarizeBy: none
+		sourceColumn: Rok-měsíc
+
+		annotation SummarizationSetBy = Automatic
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 133a7cb8-9a6c-408d-bd74-1e4c99e6cb01
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ROK
+		dataType: int64
+		formatString: 0
+		lineageTag: bf607943-b4ef-47ee-a26a-8bbc7fb020ce
+		summarizeBy: sum
+		sourceColumn: ROK
+
+		annotation SummarizationSetBy = Automatic
+
+	column Měsíc
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e39690d-fbc4-4fff-a1ee-4950861e03f1
+		summarizeBy: sum
+		sourceColumn: Měsíc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Společnost
+		dataType: string
+		lineageTag: 402dddb9-4d13-440d-ab8d-26e4b3579460
+		summarizeBy: none
+		sourceColumn: Společnost
+
+		annotation SummarizationSetBy = Automatic
+
+	column Položka
+		dataType: string
+		lineageTag: 20fade67-b7f7-4775-857b-5a5592496c79
+		summarizeBy: none
+		sourceColumn: Položka
+
+		annotation SummarizationSetBy = Automatic
+
+	column Částka
+		dataType: double
+		lineageTag: e001dd6b-a043-45ef-8612-c9a062dbd525
+		summarizeBy: sum
+		sourceColumn: Částka
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Budget = m
+		mode: import
+		source =
+				let
+				    Zdroj = Sql.Database("10.211.12.85\NOE", "pbi_zdroj"),
+				    #"Finalni_plan pro PBI_Sheet" = Zdroj{[Schema="dbo",Item="budget"]}[Data],
+				    #"Změněný typ" = Table.TransformColumnTypes(#"Finalni_plan pro PBI_Sheet",{{"rok", Int64.Type}, {"mesic", Int64.Type}, {"spolecnost", type text}, {"polozka", type text}, {"castka", type number}}),
+				    #"Přejmenované sloupce1" = Table.RenameColumns(#"Změněný typ",{{"rok", "ROK"}, {"mesic", "Měsíc"}, {"spolecnost", "Společnost"}, {"polozka", "Položka"}, {"castka", "Částka"}}),
+				    #"Přidán vlastní sloupec" = Table.AddColumn(#"Přejmenované sloupce1", "Vlastní", each Text.Combine({Text.From([ROK], "cs-CZ"), "-", Text.PadStart(Text.From([Měsíc], "cs-CZ"), 2, "0")}), type text),
+				    #"Přejmenované sloupce" = Table.RenameColumns(#"Přidán vlastní sloupec",{{"Vlastní", "Rok-měsíc"}}),
+				    #"Nahrazená hodnota" = Table.ReplaceValue(#"Přejmenované sloupce","Clarima","CLA",Replacer.ReplaceText,{"Společnost"}),
+				    #"Nahrazená hodnota1" = Table.ReplaceValue(#"Nahrazená hodnota","Tidea","TID",Replacer.ReplaceText,{"Společnost"}),
+				    #"Nahrazená hodnota2" = Table.ReplaceValue(#"Nahrazená hodnota1","Inex","INEX",Replacer.ReplaceText,{"Společnost"})
+				in
+				    #"Nahrazená hodnota2"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigace
+

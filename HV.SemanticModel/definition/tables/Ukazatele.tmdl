@@ -1,0 +1,345 @@
+table Ukazatele
+	lineageTag: 42ff9908-0de6-4e29-86ac-54f50ad30f26
+
+	measure Výnosy = ```
+			
+			[Výnosy bez dotací] +[Dotace]
+			
+			```
+		lineageTag: 462bceb8-655f-48c6-8322-c9a4bf07b078
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Hodnota ukazatele' = ```
+			
+			SWITCH(
+			    SELECTEDVALUE(Ukazatele[Ukazatel]),
+			
+			    "Výnosy", [Výnosy],
+			    "Dotace", [Dotace],
+			    "Výnosy bez dotací", [Výnosy bez dotací],
+			    "Náklady", [Náklady],
+			    "Subdodavatelské služby", [Subdodávky],
+			    "Subdodavatelské služby %", [Subdodávky %],
+			    "Materiál", [Materiál],
+			    "Materiál %", [Materiál %],
+			    "Osobní náklady", [Osobní],
+			    "Osobní náklady %", [Osobní %],
+			    --"Přidaná hodnota", [Přidaná hodnota],
+			    --"Přidaná hodnota %", [Přidaná hodnota %],
+			    "Provozní náklady", [Provozní],
+			    "Provozní náklady %", [Provozní %],
+			    "Odpisy", [Odpisy],
+			    "Odpisy %", [Odpisy %],
+			    "EBIT", [EBIT],
+			    "EBIT %", [EBIT %],
+			    "HV před zdaněním", [HV před],
+			    "HV před zdaněním %", [HV před %],
+			    "HV po zdanění", v_hv[HV],    
+			    "HV po zdanění %", [HV %]
+			)
+			```
+		lineageTag: dd3350c1-9699-4187-96a8-3093529f778a
+
+		formatStringDefinition =
+				SWITCH(
+				    SELECTEDVALUE(Ukazatele[Typ]),
+				    "%", "0.0%",
+				    "#,0"
+				)
+
+	measure Materiál =
+			
+			CALCULATE(
+			    [Základ],
+			    'Účty'[Kategorie 1] = "Přímý materiál"
+			)
+		lineageTag: 023d7913-0af5-4736-9c7d-14a6cd5c4fdb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Základ =
+			
+			VAR PartnerFilter =
+			    SELECTEDVALUE('FiltrSkupiny'[Sloupec 1], "Celkem")
+			
+			RETURN
+			CALCULATE(
+			    SUM('v_hv'[Náklady+]),
+			    FILTER(
+			        'v_hv',
+			        PartnerFilter = "Celkem"
+			        || 'v_hv'[JePartner] = FALSE()
+			    )
+			)
+		lineageTag: 8156a44f-f273-4a0e-ab0b-88bd71aaec1b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Subdodávky =
+			
+			CALCULATE(
+			    [Základ],
+			    'Účty'[Kategorie 1] = "Subdodavatelé"
+			)
+		lineageTag: 6a5362f2-5620-4fdb-8f68-c0837c5eba60
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Osobní =
+			
+			CALCULATE(
+			    [Základ],
+			    'Účty'[Kategorie 1] = "Osobní náklady"
+			)
+		lineageTag: 44873790-8f07-4c85-984d-7edd771316e4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Provozní =
+			
+			CALCULATE(
+			    [Základ],
+			    'Účty'[Kategorie 1] = "Provozní náklady" ||
+			    'Účty'[Kategorie 1] = "Leasing, PHM, provoz aut"
+			)
+		lineageTag: cd1562b1-4da8-4bfc-9dee-386f4e87095b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Odpisy =
+			
+			CALCULATE(
+			    [Základ],
+			    'Účty'[Kategorie 1] = "Odpisy a zůstatková cena"
+			)
+		lineageTag: 9554e21b-7f3e-4ecb-81f7-62a71dcdb972
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Výnosy bez dotací' = ```
+			
+			CALCULATE(
+			    [Základ],
+			    'Účty'[Kategorie 1] = "Výnosy celkem"
+			)
+			
+			```
+		lineageTag: dec6a7a0-6f90-4bf0-b155-f581d72cb86b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure EBIT =
+			
+			CALCULATE(
+			    [Základ 2],
+			    'Účty'[ATL / BTL]= "ATL"
+			)
+		lineageTag: 6c9dab42-1fa4-4851-9d25-32cd94416a80
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure HV_UK = ```
+			
+			    [Základ 2]
+			```
+		lineageTag: 8ec8b807-3789-4616-9bad-2e5e55bbbd06
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Subdodávky %' =
+			
+			DIVIDE([Subdodávky],[Výnosy])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: c152af71-94a3-46d0-ae0d-3d7720cdcb04
+
+	measure 'Materiál %' =
+			
+			DIVIDE([Materiál],[Výnosy])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 67db3e45-5df9-423a-a4f8-0c1854b38c9b
+
+	measure 'Osobní %' =
+			
+			DIVIDE([Osobní],[Výnosy])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: f40ea877-9220-4db5-a57b-78f9fa7aa9da
+
+	measure 'EBIT %' =
+			
+			DIVIDE([EBIT],[Výnosy])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 509b3c88-5598-4285-99a4-6fc054ffa29a
+
+	measure 'Provozní %' =
+			
+			DIVIDE([Provozní],[Výnosy])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 540263cb-199d-488b-a1c7-3598f2b38dc0
+
+	measure 'Odpisy %' = ```
+			
+			DIVIDE([Odpisy],[Výnosy])
+			
+			```
+		lineageTag: cdba8a17-f3ae-48ab-8412-23422053b14b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Přidaná hodnota %' =
+			
+			DIVIDE([Přidaná hodnota],[Výnosy])
+		lineageTag: 4282dd73-db58-465a-b74c-6b6930056226
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'HV %' =
+			
+			DIVIDE([HV],[Výnosy])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: c0bc3bdc-582f-470b-8082-1a5c0c132abf
+
+	measure 'Základ 2' =
+			
+			VAR PartnerFilter =
+			    SELECTEDVALUE('FiltrSkupiny'[Sloupec 1], "Celkem")
+			
+			RETURN
+			CALCULATE(
+			    SUM('v_hv'[SumaCastkaZust]),
+			    FILTER(
+			        'v_hv',
+			        PartnerFilter = "Celkem"
+			        || 'v_hv'[JePartner] = FALSE()
+			    )
+			)
+		lineageTag: c85ae610-7910-4e4a-8e4e-c97a3ccebae5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Format ukazatele' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Ukazatele[Typ]),
+			    "%", "0.0%",
+			    "#,0"
+			)
+		lineageTag: 650548e4-54d8-423c-a9be-8712397399cc
+
+	measure 'Barva řádku' =
+			
+			IF(
+			    SELECTEDVALUE(Ukazatele[Highlight]) = 1,
+			    "#A6E3F5",
+			    BLANK()
+			)
+		lineageTag: f5b82751-d3e5-467c-bde6-7dd2f1728d4e
+
+	measure Náklady = ```
+			
+			[HV_UK] * (-1) + [Výnosy] 
+			```
+		lineageTag: 49225031-778b-4dc4-9d3e-495d8165b420
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'HV před' =
+			
+			CALCULATE(
+			    [Základ 2],
+			    'Účty'[Kategorie 1] <> "Daně a mimořádné položky"
+			)
+		lineageTag: 64db11be-a17a-4f29-9853-0df1be58fbfd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'HV před %' =
+			
+			DIVIDE([HV před],[Výnosy])
+		lineageTag: c3079b89-4a75-4cdd-9ebf-19167a2be7fb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Marže %' =
+			
+			DIVIDE([Marže],[Výnosy])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 00880011-137e-4e74-83d7-3a53b3da4600
+
+	measure Marže = sum(v_hv[SumaCastkaZust])
+		lineageTag: fa66dcbf-99e0-491c-b086-46fadfb49594
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Ukazatel
+		lineageTag: 24432c46-7b8a-46be-b450-81d646044d3b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ukazatel]
+		sortByColumn: Pořadí
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pořadí
+		formatString: 0
+		lineageTag: fbe02d46-2ed6-44d6-ae81-ed88601939f2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Pořadí]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Typ
+		lineageTag: a177de02-24fb-4cc3-9379-fd7bac95b5ac
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Typ]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Highlight
+		formatString: 0
+		lineageTag: c4991ff3-5717-438e-830e-fca5c541a522
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Highlight]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ukazatele = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Ukazatel", STRING,
+				    "Pořadí", INTEGER,
+				    "Typ", STRING,
+				    "Highlight", INTEGER,
+				    {
+				        {"Výnosy",1,"CZK",1},
+				        {"Dotace",2,"CZK",0},
+				        {"Výnosy bez dotací",3,"CZK",0},
+				        {"Náklady",4,"CZK",1},
+				        {"Subdodavatelské služby",7,"CZK",0},
+				        {"Subdodavatelské služby %",8,"%",0},
+				        {"Materiál",11,"CZK",0},
+				        {"Materiál %",12,"%",0},
+				        {"Osobní náklady",5,"CZK",0},
+				        {"Osobní náklady %",6,"%",0},
+				        {"Přidaná hodnota",13,"CZK",1},
+				        {"Přidaná hodnota %",14,"%",0},
+				        {"Provozní náklady",9,"CZK",0},
+				        {"Provozní náklady %",10,"%",0},
+				        {"Odpisy",15,"CZK",0},
+				        {"Odpisy %",16,"%",0},
+				        {"EBIT",17,"CZK",1},
+				        {"EBIT %",18,"%",0},
+				        {"HV před zdaněním",19,"CZK",0},
+				        {"HV před zdaněním %",20,"%",0},
+				        {"HV po zdanění",21,"CZK",1},
+				        {"HV po zdanění %",22,"%",0}
+				    }
+				)
+
+	annotation PBI_Id = 20f1247857ed455db72797e1db39b689
+

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "78950c8be52c8755007a",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 4000,
+    "height": 156.48043605217052,
+    "width": 1279.7508273311271,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "Skupina 1",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

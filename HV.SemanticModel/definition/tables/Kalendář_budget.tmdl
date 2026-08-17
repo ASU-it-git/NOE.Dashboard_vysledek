@@ -1,0 +1,106 @@
+table Kalendář_budget
+	isHidden
+	lineageTag: 217f407c-6809-4948-8299-28cbd8504cc2
+
+	column Rok
+		isHidden
+		formatString: 0
+		lineageTag: 76152bfc-d96b-47d0-b311-a6afc137e7d2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Rok]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Číslo měsíce'
+		isHidden
+		formatString: 0
+		lineageTag: be3b1bd4-3921-4615-81ab-116c973bd1b9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Číslo měsíce]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pořadí měsíce'
+		isHidden
+		formatString: 0
+		lineageTag: c446bd1b-1a48-407f-ad4a-0a5f10759859
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Pořadí měsíce]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Měsíc CZ'
+		isHidden
+		lineageTag: ff0ec642-6061-454a-bcda-cbdcb1bdbfde
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Měsíc CZ]
+		sortByColumn: 'Číslo měsíce'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Měsíc rok'
+		isHidden
+		lineageTag: 9454f238-373b-4a30-9a34-00e73ff07402
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Měsíc rok]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		isHidden
+		formatString: General Date
+		lineageTag: be535788-3e11-4565-be45-24de79bedb52
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variace
+			isDefault
+			relationship: 61705e7f-be93-46e9-ac8e-aeb86a45ecf6
+			defaultHierarchy: LocalDateTable_9b0e8030-0208-450b-a859-8ac6f107b9e1.'Hierarchie dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Měsíc rok krátce'
+		isHidden
+		lineageTag: 07054ba5-3da7-4f5e-8ee0-c6202353784e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Měsíc rok krátce]
+
+		annotation SummarizationSetBy = Automatic
+
+	column RokMěsíc
+		isHidden
+		lineageTag: eeefb258-bd16-41aa-a755-95b5237b18ab
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [RokMěsíc]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Kalendář_budget = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    FILTER(
+				        CALENDAR(DATE(2026,1,1), EOMONTH(TODAY(),-2)),
+				        DAY([Date]) = 1
+				    ),
+				    "Rok", YEAR([Date]),
+				    "Číslo měsíce", MONTH([Date]),
+				    "Pořadí měsíce", YEAR([Date]) * 100 + MONTH([Date]),
+				    "Měsíc CZ", FORMAT([Date], "[$-cs-CZ]mmmm"),
+				    "Měsíc rok", FORMAT([Date], "[$-cs-CZ]mmmm yyyy"),
+				    "Měsíc rok krátce", FORMAT([Date], "MM/yyyy"),
+				    "RokMěsíc", FORMAT([Date], "YYYY-MM")
+				)
+
+	annotation PBI_Id = 42d1b2029f214a6fad6b2f306c0dac45
+

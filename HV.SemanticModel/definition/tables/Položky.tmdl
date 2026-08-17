@@ -1,0 +1,37 @@
+table Položky
+	lineageTag: 5618f1f1-7c37-43d8-a7aa-888218e22059
+
+	column Položka
+		dataType: string
+		lineageTag: f1a3f552-6a13-4b9e-af43-6bebff350b00
+		summarizeBy: none
+		sourceColumn: Položka
+		sortByColumn: Pořadí
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pořadí
+		dataType: int64
+		formatString: 0
+		lineageTag: 524cb62e-b8ba-4800-8974-9b00be404b1e
+		summarizeBy: none
+		sourceColumn: Pořadí
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Položky = m
+		mode: import
+		source =
+				let
+				    Zdroj = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCjg68/Da3MMrFcoO783LL65U0lEyVIrVQZLIO7wwOycxBSRjBJEpyi/Lr8o7vFahKPXovsxUoIQxWCK4oOjwwjIUCROwhHd+UWp2MohvqhQbCwA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Položka = _t, Pořadí = _t]),
+				    #"Nahrazená hodnota" = Table.ReplaceValue(Zdroj,"Korekce","Korekce nákladů skupiny",Replacer.ReplaceText,{"Položka"}),
+				    #"Změněný typ" = Table.TransformColumnTypes(#"Nahrazená hodnota",{{"Položka", type text}, {"Pořadí", Int64.Type}})
+				in
+				    #"Změněný typ"
+
+	annotation PBI_NavigationStepName = Navigace
+
+	annotation PBI_ResultType = Table
+

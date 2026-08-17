@@ -1,0 +1,27 @@
+role DB_user
+	modelPermission: read
+
+	tablePermission v_hv = ```
+			VAR _login = USERPRINCIPALNAME()
+			VAR _restriction = 
+			   CALCULATETABLE ( 
+			       VALUES ( 'Oprávnění'[spolecnost] ), 
+			       'Oprávnění'[user] = _login 
+			   )
+			RETURN
+			    'v_hv'[Spolecnost] IN _restriction
+			```
+
+	tablePermission spolecnosti = ```
+			VAR _login = USERPRINCIPALNAME()
+			VAR _restriction = 
+			   CALCULATETABLE ( 
+			       VALUES ( 'Oprávnění'[spolecnost] ), 
+			       'Oprávnění'[user] = _login 
+			   )
+			RETURN
+			    spolecnosti[Zkratka_TAS] in _restriction
+			```
+
+	annotation PBI_Id = 896c95dec89a4366a7f59d7145f4146f
+

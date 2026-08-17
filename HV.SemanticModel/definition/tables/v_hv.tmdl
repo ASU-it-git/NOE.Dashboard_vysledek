@@ -1,0 +1,206 @@
+table v_hv
+	lineageTag: 401ea0b2-8262-4d50-aceb-8d99135a9e0e
+
+	measure 'HV Minuly Rok' =
+			
+			CALCULATE(
+			    [HV podle fitltru],
+			    'Kalendář'[Rok] = YEAR(TODAY()) - 1
+			)
+		formatString: #,0.00\ "Kč";-#,0.00\ "Kč";#,0.00\ "Kč"
+		lineageTag: 042c5349-8330-4ada-9582-6efe448737a0
+
+		annotation PBI_FormatHint = {"currencyCulture":"cs-CZ"}
+
+	measure HV = SUM(v_hv[SumaCastkaZust])
+		lineageTag: a9ad5ce1-b699-4d8f-9061-11868e6a689b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'HV Predminuly Rok' =
+			
+			CALCULATE(
+			    [HV podle fitltru],
+			    'Kalendář'[Rok] = YEAR(TODAY()) - 2
+			)
+		formatString: #,0.00\ "Kč";-#,0.00\ "Kč";#,0.00\ "Kč"
+		lineageTag: a091dd36-df99-4627-bca4-d55abf46e181
+
+		annotation PBI_FormatHint = {"currencyCulture":"cs-CZ"}
+
+	measure 'procentni zmena' = v_hv[HV Minuly Rok] / v_hv[HV Predminuly Rok] - 1
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: e44335e8-0692-421a-a51b-75b087f76a3e
+
+	measure HV_2min_text = "Výsledek roku " & FORMAT([PredchoziRok2], "0")
+		lineageTag: f1be7e65-bb40-45b0-b068-de0e7cdb40a9
+
+	measure HV_min_text = "Výsledek roku " & FORMAT([PredchoziRok], "0")
+		lineageTag: f6c42029-d0ac-4e88-9acc-455baeb4c555
+
+	measure proczmena_text =
+			
+			"Výsledek roku " & FORMAT([PredchoziRok], "0") &
+			" / " &
+			"Výsledek roku " & FORMAT([PredchoziRok2], "0")
+		lineageTag: 8890d726-8a02-4641-a0e9-87dc74235081
+
+	column Rok
+		dataType: int64
+		formatString: 0
+		lineageTag: fabe8a18-7e01-4f36-827b-76745e9af4d4
+		summarizeBy: sum
+		sourceColumn: Rok
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mesic
+		dataType: int64
+		formatString: 0
+		lineageTag: 32e5b0bb-b4d0-4376-b984-4778448c6561
+		summarizeBy: sum
+		sourceColumn: Mesic
+
+		annotation SummarizationSetBy = Automatic
+
+	column CisloUcet
+		dataType: int64
+		formatString: 0
+		lineageTag: b7f18062-a2f3-41af-94b4-940a31e94a7f
+		summarizeBy: none
+		sourceColumn: CisloUcet
+
+		annotation SummarizationSetBy = Automatic
+
+	column CisloZakazky
+		dataType: string
+		lineageTag: b58faf36-5545-4433-8c50-88fc134e729e
+		summarizeBy: none
+		sourceColumn: CisloZakazky
+
+		annotation SummarizationSetBy = Automatic
+
+	column CisloNakladovyOkruh
+		dataType: string
+		lineageTag: 653b42e3-cbc1-448c-894e-acc438234b0c
+		summarizeBy: none
+		sourceColumn: CisloNakladovyOkruh
+
+		annotation SummarizationSetBy = Automatic
+
+	column JePartner
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: da90fb97-fd11-4c3f-9685-77896adc7961
+		summarizeBy: none
+		sourceColumn: JePartner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Storno
+		dataType: string
+		lineageTag: 75ffe971-6b0f-4f6d-9c47-30d1ef124410
+		summarizeBy: none
+		sourceColumn: Storno
+
+		annotation SummarizationSetBy = Automatic
+
+	column SumaCastkaZust
+		dataType: double
+		lineageTag: 167bbf7f-e931-4480-b296-ee9d878c19e3
+		summarizeBy: sum
+		sourceColumn: SumaCastkaZust
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Spolecnost
+		dataType: string
+		lineageTag: e346a44f-88e1-4990-ad15-479afcdc8266
+		summarizeBy: none
+		sourceColumn: Spolecnost
+
+		annotation SummarizationSetBy = Automatic
+
+	column Datum = DATE('v_hv'[Rok], v_hv[Mesic], 1)
+		formatString: General Date
+		lineageTag: 2d17ee69-235a-463e-a903-01e7e41665e6
+		summarizeBy: none
+
+		variation Variace
+			isDefault
+			relationship: 2afa4128-8389-4352-a2c4-955aca774986
+			defaultHierarchy: LocalDateTable_8300072d-4380-48fb-80a9-a60deda09b14.'Hierarchie dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Náklady+
+		dataType: double
+		lineageTag: 2babb523-a25f-4a58-976c-da89adbba9dc
+		summarizeBy: sum
+		sourceColumn: Náklady+
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Účet
+		dataType: string
+		lineageTag: a5506554-b033-4f7f-a1f4-4146eeb168ea
+		summarizeBy: none
+		sourceColumn: Účet
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rok-Mesic
+		dataType: string
+		lineageTag: 5122cdaa-fd02-4662-bca3-71ef97282984
+		summarizeBy: none
+		sourceColumn: Rok-Mesic
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vlastní
+		dataType: string
+		lineageTag: 24f371f7-569b-4bd2-9241-33936ae10388
+		summarizeBy: none
+		sourceColumn: Vlastní
+
+		annotation SummarizationSetBy = Automatic
+
+	partition v_hv = m
+		mode: import
+		source =
+				let
+				    Zdroj = Sql.Database("10.211.12.85\NOE", "pbi_zdroj"),
+				    Vlastní1 = Zdroj{[Schema="dbo",Item="v_denik_hv"]}[Data],
+				    #"Podmíněný sloupec je přidaný" = Table.AddColumn(Vlastní1, "Účet", each if [CisloUcet] < 600000 then "Náklady" else "Výnosy"),
+				    #"Změněný typ s národním prostředím" = Table.TransformColumnTypes(#"Podmíněný sloupec je přidaný", {{"SumaCastkaZust", type number}}, "en-US"),
+				    #"Podmíněný sloupec je přidaný1" = Table.AddColumn(#"Změněný typ s národním prostředím", "Náklady+", each if [Účet] = "Náklady" then ([SumaCastkaZust] * -1) else [SumaCastkaZust]),
+				    #"Změněný typ" = Table.TransformColumnTypes(#"Podmíněný sloupec je přidaný1",{{"Náklady+", type number}}),
+				    #"Přidané: Vlastní" = Table.AddColumn(#"Změněný typ", "Rok-Mesic", each Date.ToText(#date([Rok],[Mesic],1),"yyyy-MM")),
+				    #"Změněný typ1" = Table.TransformColumnTypes(#"Přidané: Vlastní",{{"Rok-Mesic", type text}}),
+				    Vlastní2 = Table.AddColumn(
+				    #"Změněný typ1",
+				    "Vlastní",
+				    each
+				        if [Spolecnost] = "ASG" and [CisloZakazky] = "1002" then
+				            "7777"
+				        else if [Spolecnost] = "TID"
+				            and Text.Length([CisloZakazky]) = 4
+				        then
+				            "777" & [CisloZakazky]
+				        else
+				            [CisloZakazky],
+				    type text
+				),
+				    #"Odebrané sloupce" = Table.RemoveColumns(Vlastní2,{"Vlastní"}),
+				    #"Přidané: Vlastní1" = Table.AddColumn(#"Odebrané sloupce", "Vlastní", each [Spolecnost] &"-"&[CisloZakazky])
+				in
+				    #"Přidané: Vlastní1"
+
+	annotation PBI_NavigationStepName = Navigace
+
+	annotation PBI_ResultType = Table
+

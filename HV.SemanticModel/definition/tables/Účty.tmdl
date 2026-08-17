@@ -1,0 +1,102 @@
+table Účty
+	lineageTag: acff7322-9034-4870-be5b-280153f214b5
+
+	column Sloučené
+		dataType: string
+		lineageTag: 771b352a-077f-4a6c-8a32-e6e8da07a0fd
+		summarizeBy: none
+		sourceColumn: Sloučené
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kat_1_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f71ffdf-bd91-4aa3-947f-a20317352a96
+		summarizeBy: none
+		sourceColumn: Kat_1_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c8ea6b7-9564-4abf-9cba-739f53024df4
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Účet
+		dataType: int64
+		formatString: 0
+		lineageTag: fc5d28ce-1387-45c4-b0fc-8ff0ef00cef6
+		summarizeBy: none
+		sourceColumn: Účet
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Název účtu'
+		dataType: string
+		lineageTag: 3c3277e7-c7bf-4f24-9640-62ae194ab833
+		summarizeBy: none
+		sourceColumn: Název účtu
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kategorie 1'
+		dataType: string
+		lineageTag: 65493c7c-a79b-46d9-99ed-3f4ee11a3d82
+		summarizeBy: none
+		sourceColumn: Kategorie 1
+		sortByColumn: Kat_1_num
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kategorie 2'
+		dataType: string
+		lineageTag: bafaa96d-28d6-4d80-b16e-3994f073c679
+		summarizeBy: none
+		sourceColumn: Kategorie 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ATL / BTL'
+		dataType: string
+		lineageTag: dc9feb58-bf68-4588-b050-8bb50009e6fc
+		summarizeBy: none
+		sourceColumn: ATL / BTL
+
+		annotation SummarizationSetBy = Automatic
+
+	column kalkulace
+		dataType: string
+		lineageTag: 4dfeb344-5383-4bf4-bd31-2d8e8398c003
+		summarizeBy: none
+		sourceColumn: kalkulace
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Účty = m
+		mode: import
+		source =
+				let
+				    Zdroj = Sql.Database("10.211.12.85\NOE", "pbi_zdroj"),
+				    #"Skupina ASETA_Sheet" = Zdroj{[Schema="dbo",Item="d_ucty"]}[Data],
+				    Vlastní1 = #"Skupina ASETA_Sheet",
+				    #"Přejmenované sloupce" = Table.RenameColumns(Vlastní1,{{"ucet", "Účet"}, {"nazev_uctu", "Název účtu"}, {"kategorie_1", "Kategorie 1"}, {"kategorie_2", "Kategorie 2"}, {"atl_btl", "ATL / BTL"}}),
+				    #"Změněný typ" = Table.TransformColumnTypes(#"Přejmenované sloupce",{{"Účet", Int64.Type}, {"Název účtu", type text}, {"Kategorie 1", type text}, {"Kategorie 2", type text}, {"ATL / BTL", type text}}),
+				    #"Podmíněný sloupec je přidaný" = Table.AddColumn(#"Změněný typ", "Vlastní", each if [#"ATL / BTL"] = "BTL" then "CELKEM" else if [#"ATL / BTL"] = "ATL" then "EBIT" else null, type text),
+				    #"Odebrané sloupce" = Table.RemoveColumns(#"Podmíněný sloupec je přidaný",{"Vlastní"}),
+				    #"Vložené: Sloučený sloupec" = Table.AddColumn(#"Odebrané sloupce", "Sloučené", each Text.Combine({Text.From([Účet], "cs-CZ"), " - ", [Název účtu]}), type text),
+				    #"Podmíněný sloupec je přidaný1" = Table.AddColumn(#"Vložené: Sloučený sloupec", "Kat_1_num", each if [Kategorie 1] = "Osobní náklady" then 1 else if [Kategorie 1] = "Subdodavatelé" then 2 else if [Kategorie 1] = "Provozní náklady" then 3 else if [Kategorie 1] = "Přímý materiál" then 4 else if [Kategorie 1] = "Leasing, PHM, provoz aut" then 5 else if [Kategorie 1] = "Odpisy a zůstatková cena" then 6 else if [Kategorie 1] = "Daně a rezervy" then 7 else if [Kategorie 1] = "Tvorba rezerv" then 8 else if [Kategorie 1] = "Výnosy (dotace) celkem" then 9 else if [Kategorie 1] = "Výnosy celkem" then 10 else 99),
+				    #"Změněný typ1" = Table.TransformColumnTypes(#"Podmíněný sloupec je přidaný1",{{"Kat_1_num", Int64.Type}})
+				in
+				    #"Změněný typ1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigace
+

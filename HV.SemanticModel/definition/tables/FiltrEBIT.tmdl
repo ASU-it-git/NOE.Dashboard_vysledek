@@ -1,0 +1,172 @@
+table FiltrEBIT
+	lineageTag: 41c9488c-72d0-4cdd-a3c2-026a1dd18a9e
+
+	measure FiltrMeasure =
+			
+			VAR Vyber = SELECTEDVALUE(FiltrEBIT[Typ])
+			RETURN
+			IF(
+			    Vyber = "EBIT",
+			    IF(MAX('Účty'[ATL / BTL] ) = "ATL", 1, 0),
+			    1
+			)
+		formatString: 0
+		lineageTag: 10b7998d-807c-4d81-8f34-425d8ede334b
+
+	measure AktRok = YEAR(NOW())
+		formatString: 0
+		lineageTag: 2241919c-74fa-453e-bc91-2e3074fa27cd
+
+	measure PredchoziRok2 = YEAR(TODAY()) - 2
+		formatString: 0
+		lineageTag: a05aa49a-5984-4a21-bb43-2ee85fb71599
+
+	measure PredchoziRok = YEAR(TODAY()) - 1
+		formatString: 0
+		lineageTag: c8ad098a-1947-410d-a628-b85467a9e880
+
+	measure 'SUM Náklady 60%' =
+			
+			CALCULATE(
+			    SUM('v_hv'[SumaCastkaZust]),
+			    'v_hv'[Účet] = "Náklady"
+			) * -0.6
+		lineageTag: baca8374-8a88-4437-a3ba-46306ddaea63
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'HV podle fitltru' =
+			
+			VAR SelectedFilter = SELECTEDVALUE('FiltrEBIT'[Typ], "HV po zdanění")
+			VAR DividendFilter = SELECTEDVALUE('FiltrDividend'[Název], "Včetně dividend")
+			VAR PartnerFilter = SELECTEDVALUE('FiltrSkupiny'[Sloupec 1], "Celkem")
+			RETURN
+			SWITCH(
+			    TRUE(),
+			
+			    SelectedFilter = "EBIT",
+			        CALCULATE(
+			            SUM('v_hv'[SumaCastkaZust]),
+			            FILTER(
+			                'Účty',
+			                'Účty'[ATL / BTL] = "ATL"  &&
+			                (DividendFilter = "Včetně dividend" || 'Účty'[Účet] <> 665999)
+			            ),
+			            PartnerFilter = "Celkem" || 'v_hv'[JePartner] = FALSE()
+			        ),
+			
+			    SelectedFilter = "HV před zdaněním",
+			        CALCULATE(
+			            SUM('v_hv'[SumaCastkaZust]),
+			            FILTER(
+			                'Účty',
+			                'Účty'[ATL / BTL] IN {"ATL","BTL"} &&
+			                NOT('Účty'[Účet] IN {591100,592100, 595100})  &&
+			                (DividendFilter = "Včetně dividend" || 'Účty'[Účet] <> 665999)
+			            ),
+			            PartnerFilter = "Celkem" || 'v_hv'[JePartner] = FALSE()
+			        ),
+			
+			    CALCULATE(
+			        SUM('v_hv'[SumaCastkaZust]),
+			        FILTER(
+			            'Účty',
+			            DividendFilter = "Včetně dividend" || 'Účty'[Účet] <> 665999
+			        ),
+			        PartnerFilter = "Celkem" || 'v_hv'[JePartner] = FALSE()
+			    )
+			)
+		lineageTag: 25571fa3-3479-40dc-8091-eb47c3d37d11
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Naklady+ podle filtru' = ```
+			
+			VAR SelectedFilter = SELECTEDVALUE('FiltrEBIT'[Typ], "HV po zdanění")
+			VAR DividendFilter = SELECTEDVALUE('FiltrDividend'[Název], "Včetně dividend")
+			VAR PartnerFilter = SELECTEDVALUE('FiltrSkupiny'[Sloupec 1], "Celkem")
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    SelectedFilter = "EBIT",
+			        CALCULATE(
+			            SUM('v_hv'[Náklady+]),
+			            FILTER(
+			                'Účty',
+			                'Účty'[ATL / BTL] = "ATL"  &&
+			                (DividendFilter = "Včetně dividend" || 'Účty'[Účet] <> 665999)
+			            ),
+			            PartnerFilter = "Celkem" || 'v_hv'[JePartner] = FALSE()
+			        ),
+			
+			    SelectedFilter = "HV před zdanění",
+			        CALCULATE(
+			            SUM('v_hv'[Náklady+]),
+			            FILTER(
+			                'Účty',
+			                'Účty'[ATL / BTL] IN {"ATL","BTL"} &&
+			                NOT('Účty'[Účet] IN {591100,592100, 595100})  &&
+			                (DividendFilter = "Včetně dividend" || 'Účty'[Účet] <> 665999)
+			            ),
+			            PartnerFilter = "Celkem" || 'v_hv'[JePartner] = FALSE()
+			        ),
+			
+			    CALCULATE(
+			        SUM('v_hv'[Náklady+]),
+			        FILTER(
+			            'Účty',
+			            DividendFilter = "Včetně dividend" || 'Účty'[Účet] <> 665999
+			        ),
+			        PartnerFilter = "Celkem" || 'v_hv'[JePartner] = FALSE()
+			    )
+			)
+			
+			```
+		lineageTag: 63d81c35-22ae-4995-98ef-b2904cacc5d8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vybraný výsledek' =
+			
+			SELECTEDVALUE('FiltrEBIT'[Typ], "HV po zdanění")
+		lineageTag: fbbd8fb9-d392-431b-a042-1a0412d24884
+
+	measure 'Nazev vysledek' =
+			
+			"Vývoj: " & [Vybraný výsledek]
+		lineageTag: 6a69a5c1-e6e6-4df0-9843-b495008c8de1
+
+	column Typ
+		lineageTag: 967aa1e4-240e-4e28-b0ec-7a94b202c49a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Typ]
+		sortByColumn: Pořadí
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pořadí
+		formatString: 0
+		lineageTag: faf93287-ac37-40ed-a36a-d0f1c29a8372
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Pořadí]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FiltrEBIT = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Typ", STRING,
+				    "Pořadí", INTEGER,
+				    {
+				        {"EBIT", 1},
+				        {"HV před zdaněním", 2},
+				        {"HV po zdanění", 3}
+				    }
+				)
+
+	annotation PBI_Id = 3eea341a300a4dbf9fcadbb3dfefee79
+

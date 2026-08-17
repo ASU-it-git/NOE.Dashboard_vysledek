@@ -1,0 +1,251 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 194.89489127649722,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 644.05329239255661,
+            "y": 0
+          },
+          "nodeIndex": "dohady",
+          "nodeLineageTag": "b4fd774d-37c5-4a71-8585-e6a54f4baeb6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 119.0573242147058,
+            "y": 416.06128625144015
+          },
+          "nodeIndex": "spolecnosti",
+          "nodeLineageTag": "281ca6db-94a0-432f-86d3-602953efb62f",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 917,
+            "y": 364.5
+          },
+          "nodeIndex": "v_hv",
+          "nodeLineageTag": "401ea0b2-8262-4d50-aceb-8d99135a9e0e",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 1692,
+            "y": 237.5
+          },
+          "nodeIndex": "FiltrEBIT",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 374.32420488997695,
+            "y": 873.1092494047416
+          },
+          "nodeIndex": "Kalendář",
+          "nodeLineageTag": "efe29264-e04a-4654-9f15-28b7593f591f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 1926,
+            "y": 467.8046247023708
+          },
+          "nodeIndex": "Kalendář 2",
+          "nodeLineageTag": "d6f0e2ef-3a89-45dc-a3ff-47b4161f821d",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 2160,
+            "y": 479.8046247023708
+          },
+          "nodeIndex": "FiltrDividend",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 2394,
+            "y": 479.8046247023708
+          },
+          "nodeIndex": "FiltrSkupiny",
+          "nodeLineageTag": "62d52670-5b76-4c31-b4e5-070bc03d3711",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 2492.9370454463724,
+            "y": 80.326379359520274
+          },
+          "nodeIndex": "Ukazatele",
+          "nodeLineageTag": "42ff9908-0de6-4e29-86ac-54f50ad30f26",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 179.1934553235894,
+            "y": 28.186662944777872
+          },
+          "nodeIndex": "Oprávnění",
+          "nodeLineageTag": "966e0128-aa3b-4b53-8dd8-6ed4f4671ec9",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 2373.8502726850679,
+            "y": 926.10870318935008
+          },
+          "nodeIndex": "Budget",
+          "nodeLineageTag": "57f4e111-3d7c-4c27-a207-92b5579d1b0a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 2117.9227958162087,
+            "y": 1227.9140209552652
+          },
+          "nodeIndex": "Zakazky Budget",
+          "nodeLineageTag": "00da449d-8e1d-47ab-a4f4-8d53cf5163ca",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 18
+        },
+        {
+          "location": {
+            "x": 1716.9815922920618,
+            "y": 920.15004342963107
+          },
+          "nodeIndex": "Kalendář_budget",
+          "nodeLineageTag": "217f407c-6809-4948-8299-28cbd8504cc2",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 2158.4280220153087,
+            "y": 671.31946185118488
+          },
+          "nodeIndex": "skutečnost_agr",
+          "nodeLineageTag": "d69d831d-a09b-4652-8ca5-690c9ccac0aa",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 19
+        },
+        {
+          "location": {
+            "x": 2834.8280273558835,
+            "y": 852.31946185118454
+          },
+          "nodeIndex": "Položky",
+          "nodeLineageTag": "8b91b139-4e40-4df3-b131-a15db27c373a",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 3122.828027355883,
+            "y": 463.31946185118522
+          },
+          "nodeIndex": "Metriky",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1287.6421521057125,
+            "y": 63.906221724936636
+          },
+          "nodeIndex": "Účty",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 3452.7133789264717,
+            "y": 463.31946185118522
+          },
+          "nodeIndex": "Názvy_nadpisy",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "Všechny tabulky",
+      "zoomValue": 35.723911128792174,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Všechny tabulky",
+  "defaultDiagram": "Všechny tabulky"
+}

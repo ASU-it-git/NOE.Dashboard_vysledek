@@ -1,0 +1,47 @@
+model Model
+	culture: cs-CZ
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: cs-CZ
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["spolecnosti","dohady","v_hv","Účty","FiltrDividend","FiltrSkupiny","Oprávnění","Budget","Zakazky Budget","skutečnost_agr","Položky"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table spolecnosti
+ref table dohady
+ref table DateTableTemplate_052f06c2-b434-4ed6-8872-9717a07a069b
+ref table LocalDateTable_57981a71-733f-4c4a-b99f-9c20a38dc25f
+ref table LocalDateTable_57f628f2-d604-4377-ba98-d91921f6e56b
+ref table LocalDateTable_a9e30365-dfc5-455a-a434-1a1eadfa2870
+ref table LocalDateTable_947fc4d4-4192-466c-82c3-8532baa6a169
+ref table LocalDateTable_8aa31111-d823-431b-8a73-706cce558619
+ref table LocalDateTable_c2a896d4-2ad5-4039-ac75-2f52cc7f78b0
+ref table v_hv
+ref table Účty
+ref table LocalDateTable_8300072d-4380-48fb-80a9-a60deda09b14
+ref table FiltrEBIT
+ref table Kalendář
+ref table LocalDateTable_b0d61497-2c03-4d61-993f-83558af92ad2
+ref table 'Kalendář 2'
+ref table FiltrDividend
+ref table FiltrSkupiny
+ref table Ukazatele
+ref table Oprávnění
+ref table Budget
+ref table 'Zakazky Budget'
+ref table Kalendář_budget
+ref table LocalDateTable_9b0e8030-0208-450b-a859-8ac6f107b9e1
+ref table skutečnost_agr
+ref table Položky
+ref table Metriky
+ref table Názvy_nadpisy
+
+ref role DB_user
+
+ref cultureInfo cs-CZ
+

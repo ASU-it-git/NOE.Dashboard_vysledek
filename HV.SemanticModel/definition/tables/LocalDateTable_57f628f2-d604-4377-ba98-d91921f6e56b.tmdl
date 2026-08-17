@@ -1,0 +1,116 @@
+table LocalDateTable_57f628f2-d604-4377-ba98-d91921f6e56b
+	isHidden
+	showAsVariationsOnly
+	lineageTag: c2657977-da91-410c-906d-bdcfd2bdf39b
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: aa5a2b14-5795-40f9-8890-4f0bab478326
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Rok = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3b5de2ba-e0e2-4b56-8027-ec042fe34ba9
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6458c30c-8374-4fdc-a67c-4bd6839ef38a
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Měsíc = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: 25b6e18f-7349-4789-b708-7c76f1888588
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 32869a07-e124-46f0-ba26-addccdd74ad2
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Čtvrtletí = "Qtr " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: 2c02e3da-5919-4099-a52d-6d026bc90dec
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Den = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8c899098-2189-4f8a-964f-c0fcb6328754
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Hierarchie dat'
+		lineageTag: 9934e750-0b5e-4797-9cb7-a72a2c17404d
+
+		level Rok
+			lineageTag: f192b45d-abaa-4806-af90-06debfe2ab2d
+			column: Rok
+
+		level Čtvrtletí
+			lineageTag: 471e0483-6660-45ea-bfaa-c3abd5d107bf
+			column: Čtvrtletí
+
+		level Měsíc
+			lineageTag: f0c37e7b-31fa-4e32-b3ff-ff03dc74d739
+			column: Měsíc
+
+		level Den
+			lineageTag: 6ead8867-c1f7-4c50-90e7-410b7b41e2ca
+			column: Den
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_57f628f2-d604-4377-ba98-d91921f6e56b = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('dohady'[postponedDeliveryDate])), 1, 1), Date(Year(MAX('dohady'[postponedDeliveryDate])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+

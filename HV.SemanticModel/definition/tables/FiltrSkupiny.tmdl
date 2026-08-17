@@ -1,0 +1,45 @@
+table FiltrSkupiny
+	isHidden
+	lineageTag: 62d52670-5b76-4c31-b4e5-070bc03d3711
+
+	column 'Sloupec 1'
+		dataType: string
+		isHidden
+		lineageTag: 8032e49e-813b-4231-9a09-d972b8975551
+		summarizeBy: none
+		sourceColumn: Sloupec 1
+		sortByColumn: 'Sloupec 2'
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sloupec 2'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a3ffc4f3-4083-42af-b35b-5f5d9e683605
+		summarizeBy: sum
+		sourceColumn: Sloupec 2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FiltrSkupiny = m
+		mode: import
+		source =
+				let
+				    Zdroj = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wck7NyU7NVdJRMlSK1YlWckqtUijOLi3IzKsEihkpxcYCAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Sloupec 1" = _t, #"Sloupec 2" = _t]),
+				    #"Změněný typ" = Table.TransformColumnTypes(Zdroj,{{"Sloupec 1", type text}, {"Sloupec 2", Int64.Type}})
+				in
+				    #"Změněný typ"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigace
+

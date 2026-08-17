@@ -1,0 +1,150 @@
+table 'Zakazky Budget'
+	lineageTag: 00da449d-8e1d-47ab-a4f4-8d53cf5163ca
+
+	column Sloučené
+		dataType: string
+		lineageTag: 9a1b5af3-9d15-44e6-997d-65592d436edf
+		summarizeBy: none
+		sourceColumn: Sloučené
+
+		annotation SummarizationSetBy = Automatic
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d275983-a7a5-40df-a623-21bed7d2d7c2
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Firma
+		dataType: string
+		lineageTag: 0971cbed-17ae-4802-b475-9554db6d99c4
+		summarizeBy: none
+		sourceColumn: Firma
+
+		annotation SummarizationSetBy = Automatic
+
+	column CisloZakazky
+		dataType: string
+		lineageTag: bbb38c5b-2c23-40be-a0a2-adfdc818e488
+		summarizeBy: none
+		sourceColumn: CisloZakazky
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nazev
+		dataType: string
+		lineageTag: 1909f4ef-c407-4657-b696-2b04295eedf5
+		summarizeBy: none
+		sourceColumn: Nazev
+
+		annotation SummarizationSetBy = Automatic
+
+	column NazevProjektu
+		dataType: string
+		lineageTag: fbc32263-2b71-45fd-a218-23ba3037d866
+		summarizeBy: none
+		sourceColumn: NazevProjektu
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stav
+		dataType: string
+		lineageTag: 6e168eef-374a-4afb-aa2e-ff8aa16c7a32
+		summarizeBy: none
+		sourceColumn: Stav
+
+		annotation SummarizationSetBy = Automatic
+
+	column VedouciZakazky
+		dataType: string
+		lineageTag: d704ed38-530e-4c2c-bd96-f86cc6c228e6
+		summarizeBy: none
+		sourceColumn: VedouciZakazky
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManazerOblasti
+		dataType: string
+		lineageTag: 925a504e-ebe0-4dc0-ab59-fc345cf67f6c
+		summarizeBy: none
+		sourceColumn: ManazerOblasti
+
+		annotation SummarizationSetBy = Automatic
+
+	column VlastnikProjektu
+		dataType: string
+		lineageTag: ea0c9241-9454-4add-80e4-487f38ebd534
+		summarizeBy: none
+		sourceColumn: VlastnikProjektu
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProvozniReditel
+		dataType: string
+		lineageTag: 7131f10a-1a43-41e7-801d-5013788b6659
+		summarizeBy: none
+		sourceColumn: ProvozniReditel
+
+		annotation SummarizationSetBy = Automatic
+
+	column TypCinnosti
+		dataType: string
+		lineageTag: 793dd079-a347-40a0-8a70-ec5974187586
+		summarizeBy: none
+		sourceColumn: TypCinnosti
+
+		annotation SummarizationSetBy = Automatic
+
+	column ukonceno
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 01a3fa60-da0a-455d-ad40-cf3707ef8770
+		summarizeBy: none
+		sourceColumn: ukonceno
+
+		annotation SummarizationSetBy = Automatic
+
+	column Číslo-Název
+		dataType: string
+		lineageTag: 0302ace2-2f02-4252-8c27-e74f4ed6ac15
+		summarizeBy: none
+		sourceColumn: Číslo-Název
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Zakazky Budget' = m
+		mode: import
+		source =
+				let
+				    Zdroj = Sql.Database("10.211.12.85\NOE", "pbi_zdroj"),
+				    List1_Sheet = Zdroj{[Schema="dbo",Item="d_zakazky_budget"]}[Data],
+				    #"Změněný typ" = Table.TransformColumnTypes(List1_Sheet,{{"firma", type text}, {"cislo_zakazky", type text}, {"nazev", type text}, {"prijemce_zakazky", type text}, {"stav", type text}, {"vedouci_zakazky", type text}, {"manazer_oblasti", type text}, {"vlasntik_projektu", type text}, {"provozni_reditel", type text}, {"typ_cinnosti", type text}}),
+				    #"Přejmenované sloupce" = Table.RenameColumns(#"Změněný typ",{{"firma", "Firma"}, {"cislo_zakazky", "CisloZakazky"}, {"nazev", "Nazev"}, {"prijemce_zakazky", "NazevProjektu"}, {"stav", "Stav"}, {"vedouci_zakazky", "VedouciZakazky"}, {"manazer_oblasti", "ManazerOblasti"}, {"vlasntik_projektu", "VlastnikProjektu"}, {"provozni_reditel", "ProvozniReditel"}, {"typ_cinnosti", "TypCinnosti"}}),
+				    #"Nahrazená hodnota" = Table.ReplaceValue(#"Přejmenované sloupce","Aseta Cleaning","ASC",Replacer.ReplaceText,{"Firma"}),
+				    #"Nahrazená hodnota1" = Table.ReplaceValue(#"Nahrazená hodnota","Aseta Services","ASE",Replacer.ReplaceText,{"Firma"}),
+				    #"Nahrazená hodnota2" = Table.ReplaceValue(#"Nahrazená hodnota1","Aseta Group","ASG",Replacer.ReplaceText,{"Firma"}),
+				    #"Nahrazená hodnota3" = Table.ReplaceValue(#"Nahrazená hodnota2","Aseta Handicap","ASH",Replacer.ReplaceText,{"Firma"}),
+				    #"Nahrazená hodnota4" = Table.ReplaceValue(#"Nahrazená hodnota3","Aseta Support","ASU",Replacer.ReplaceText,{"Firma"}),
+				    #"Nahrazená hodnota5" = Table.ReplaceValue(#"Nahrazená hodnota4","Clarima","CLA",Replacer.ReplaceText,{"Firma"}),
+				    #"Nahrazená hodnota6" = Table.ReplaceValue(#"Nahrazená hodnota5","Inex","INEX",Replacer.ReplaceText,{"Firma"}),
+				    #"Nahrazená hodnota7" = Table.ReplaceValue(#"Nahrazená hodnota6","Tidea","TID",Replacer.ReplaceText,{"Firma"}),
+				    Vlastní1 = Table.TransformColumns(
+				    #"Nahrazená hodnota7",
+				    {{"CisloZakazky", each Text.Trim(Text.Clean(_)), type text}}
+				),
+				    Vlastní2 = Table.TransformColumns(
+				    #"Vlastní1",
+				    {{"Firma", each Text.Trim(Text.Clean(_)), type text}}
+				),
+				    #"Vložené: Sloučený sloupec" = Table.AddColumn(Vlastní2, "Sloučené", each Text.Combine({[Firma], "-", [CisloZakazky]}), type text),
+				    Vlastní3 = Table.AddColumn(#"Vložené: Sloučený sloupec", "Číslo-Název", each Text.Combine({Text.From([CisloZakazky], "cs-CZ"), " - ", [Nazev]}), type text)
+				in
+				    Vlastní3
+
+	annotation PBI_NavigationStepName = Navigace
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,942 @@
+table dohady
+	isHidden
+	lineageTag: b4fd774d-37c5-4a71-8585-e6a54f4baeb6
+
+	measure Text_AktualniMesic =
+			
+			"Dohadné položky k vytvoření za měsíc " & [Mesic_aktualni]
+		isHidden
+		lineageTag: c0afe6d9-aeac-4730-9fcd-1572de3763d7
+
+		changedProperty = IsHidden
+
+	measure Mesic_aktualni = FORMAT((TODAY()), "MMMM YYYY")
+		isHidden
+		lineageTag: a4b7e385-77e6-47f4-aca3-7172a2feb322
+
+		changedProperty = IsHidden
+
+	measure Mesic_predchozi = FORMAT(EOMONTH(TODAY(), -1), "MMMM YYYY")
+		isHidden
+		lineageTag: 701fde61-497c-482c-b2c8-2cd4a293ea0e
+
+		changedProperty = IsHidden
+
+	measure Text_PredchoziMesic =
+			
+			"Dohadné položky k vytvoření za měsíc " & [Mesic_predchozi]
+		isHidden
+		lineageTag: 99de42ff-3d45-4d43-a20d-8403e22fc370
+
+		changedProperty = IsHidden
+
+	measure Dohady_MM =
+			
+			CALCULATE(
+			    SUM('dohady'[castka_dohadu]),
+			    KEEPFILTERS(
+			        'dohady'[deliveryDateTo] >= EOMONTH(TODAY(), -2) + 1 &&
+			        'dohady'[deliveryDateTo] <= EOMONTH(TODAY(), -1)
+			    )
+			)
+		isHidden
+		lineageTag: 054135c2-7a69-4790-a1cb-59e2bcf264bb
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Dohady_AktualniMesic =
+			
+			CALCULATE(
+			    SUM('dohady'[castka_dohadu]),
+			    KEEPFILTERS(
+			        'dohady'[deliveryDateTo] >= DATE(YEAR(TODAY()), MONTH(TODAY()), 1) &&
+			        'dohady'[deliveryDateTo] <= EOMONTH(TODAY(), 0)
+			    )
+			)
+		isHidden
+		lineageTag: a837a2e3-b83f-4f52-964a-b2905bbd1920
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Dohady_Celkem =
+			
+			CALCULATE(
+			    SUM('dohady'[CastkaZust_dohad]),
+			    'dohady'[stav] = "rozpustit dohad"
+			)
+		isHidden
+		lineageTag: b4069df4-e8a0-4db1-be65-62fadc240662
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Uprava N' =
+			
+			dohady[Dohady_MM]- dohady[Dohady_Celkem]
+		isHidden
+		lineageTag: 976e6df1-f96a-4bd4-93ea-808ca85eb0c8
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Text_UpravaN_PM =
+			
+			"Náklady k doúčtování za měsíc " & [Mesic_predchozi]
+		isHidden
+		lineageTag: d795502c-d3af-429e-b98c-82bb3113ac9f
+
+		changedProperty = IsHidden
+
+	measure Text_UpravaN_AM =
+			
+			"Náklady k doúčtování za měsíc " & [Mesic_aktualni]
+		isHidden
+		lineageTag: 72eb7b13-40b7-41c4-ad85-71c62a6cc3a9
+
+		changedProperty = IsHidden
+
+	measure Mesic_2predchozi = FORMAT(EOMONTH(TODAY(), -2), "MMMM YYYY")
+		isHidden
+		lineageTag: fa0faa5f-5cde-4313-9d28-de66af745548
+
+		changedProperty = IsHidden
+
+	measure Text_2PredchoziMesic =
+			
+			"Dohadné položky k vytvoření za měsíc " & [Mesic_2predchozi]
+		isHidden
+		lineageTag: a5c97ef7-df62-4459-9709-ff47890c50e3
+
+		changedProperty = IsHidden
+
+	measure Text_UpravaN_2PM =
+			
+			"Náklady k doúčtování za měsíc " & [Mesic_2predchozi]
+		isHidden
+		lineageTag: 76537aa1-88e1-4d9a-a6a7-9a028ff782af
+
+		changedProperty = IsHidden
+
+	measure Dohady_2MM =
+			
+			CALCULATE(
+			    SUM('dohady'[castka_dohadu]),
+			    KEEPFILTERS(
+			        'dohady'[deliveryDateTo] >= EOMONTH(TODAY(), -3) + 1 &&
+			        'dohady'[deliveryDateTo] <= EOMONTH(TODAY(), -2)
+			    )
+			)
+		isHidden
+		lineageTag: 8813c663-e464-400f-9099-d270c518397f
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column POnumber
+		dataType: string
+		isHidden
+		lineageTag: 98ac13e5-73d2-4cf2-8225-2498833f1c78
+		summarizeBy: none
+		sourceColumn: POnumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column POname
+		dataType: string
+		isHidden
+		lineageTag: 419c5e74-cc02-43da-980b-046aa1462df0
+		summarizeBy: none
+		sourceColumn: POname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliveryDateTo
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 1d3f6699-ab37-4384-9236-661a992dfeb8
+		summarizeBy: none
+		sourceColumn: deliveryDateTo
+
+		variation Variace
+			isDefault
+			relationship: b8179dc9-4574-4b31-986c-f64fbd121159
+			defaultHierarchy: LocalDateTable_57981a71-733f-4c4a-b99f-9c20a38dc25f.'Hierarchie dat'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column mesic_objednavky
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 672cf85d-e6ec-49ef-ab48-680e974ac066
+		summarizeBy: sum
+		sourceColumn: mesic_objednavky
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column rok_objednavky
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 03583ca2-c098-4088-b401-ccbe5da4aebc
+		summarizeBy: sum
+		sourceColumn: rok_objednavky
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column totalPriceNoVat
+		dataType: double
+		isHidden
+		lineageTag: 698e7670-d0c1-4335-8921-fbfc0da738a8
+		summarizeBy: sum
+		sourceColumn: totalPriceNoVat
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ICO_objednavky
+		dataType: string
+		isHidden
+		lineageTag: 4c2ff8d4-126e-45b0-951f-2c7d1901c8f2
+		summarizeBy: none
+		sourceColumn: ICO_objednavky
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dodavatel_objednavky
+		dataType: string
+		isHidden
+		lineageTag: 13c6c5e5-2f5c-4239-a299-d3bf715f452c
+		summarizeBy: none
+		sourceColumn: dodavatel_objednavky
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column spolecnost_objednavky
+		dataType: string
+		isHidden
+		lineageTag: 07557f29-3be9-42e2-80d4-33bf9e79f1d5
+		summarizeBy: none
+		sourceColumn: spolecnost_objednavky
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cislo_objednavky
+		dataType: string
+		isHidden
+		lineageTag: dc1685cf-572f-4dcc-a65d-21a9b1f9104a
+		summarizeBy: none
+		sourceColumn: cislo_objednavky
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_dohad
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c10a1639-7520-4c32-ba86-b53f7962a396
+		summarizeBy: sum
+		sourceColumn: ID_dohad
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sbornik_dohad
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 12a9d232-088c-407e-9ca7-81d6ac882a87
+		summarizeBy: sum
+		sourceColumn: Sbornik_dohad
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatumPripad_dohad
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 566fa813-7e5c-41d1-b30f-e4581be3e84b
+		summarizeBy: none
+		sourceColumn: DatumPripad_dohad
+
+		variation Variace
+			isDefault
+			relationship: 35129e9e-70e2-4c9c-aad2-84f1e844ba4d
+			defaultHierarchy: LocalDateTable_a9e30365-dfc5-455a-a434-1a1eadfa2870.'Hierarchie dat'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CeleCisloDlouhe_dohad
+		dataType: string
+		isHidden
+		lineageTag: 2f9e4a6a-cfdd-463d-925a-b92c99839a92
+		summarizeBy: none
+		sourceColumn: CeleCisloDlouhe_dohad
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column objednavka_dohad
+		dataType: string
+		isHidden
+		lineageTag: 659fff8b-1880-4125-983d-7c51a553e2ba
+		summarizeBy: none
+		sourceColumn: objednavka_dohad
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CisloUcet_dohad
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8489d115-3f95-46f6-8905-b42b6a1067e1
+		summarizeBy: sum
+		sourceColumn: CisloUcet_dohad
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CastkaZust_dohad
+		dataType: double
+		isHidden
+		lineageTag: 927f22e4-84cb-4997-b3f8-f55c01ebf6c9
+		summarizeBy: sum
+		sourceColumn: CastkaZust_dohad
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Popis_dohad
+		dataType: string
+		isHidden
+		lineageTag: d5480631-bcae-4303-b84e-2a99934a5abf
+		summarizeBy: none
+		sourceColumn: Popis_dohad
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mesic_denik_dohad
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 761a6f50-2cfc-4984-93e7-412da6b30707
+		summarizeBy: sum
+		sourceColumn: Mesic_denik_dohad
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rok_denik_dohad
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c169922d-1452-407c-85c6-399445a2f00d
+		summarizeBy: sum
+		sourceColumn: Rok_denik_dohad
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Spolecnost_dohad
+		dataType: string
+		isHidden
+		lineageTag: 94bb9d46-8879-4214-b324-c980a58a7774
+		summarizeBy: none
+		sourceColumn: Spolecnost_dohad
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_rozpusteni
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c07845b4-ed14-4d07-9b7a-42e113f88c38
+		summarizeBy: sum
+		sourceColumn: ID_rozpusteni
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sbornik_rozpusteni
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3c42dc56-bdcb-47da-8268-0b376d566c3b
+		summarizeBy: sum
+		sourceColumn: Sbornik_rozpusteni
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatumPripad_rozpusteni
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 21638ec5-95ab-44cf-a5cb-a032396acaae
+		summarizeBy: none
+		sourceColumn: DatumPripad_rozpusteni
+
+		variation Variace
+			isDefault
+			relationship: 2e940c68-3029-4f31-94ba-280b200e4fd8
+			defaultHierarchy: LocalDateTable_947fc4d4-4192-466c-82c3-8532baa6a169.'Hierarchie dat'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CeleCisloDlouhe_rozpusteni
+		dataType: string
+		isHidden
+		lineageTag: feecb94b-077a-4fe5-8d24-e606a2c6f857
+		summarizeBy: none
+		sourceColumn: CeleCisloDlouhe_rozpusteni
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column objednavka_rozpusteni
+		dataType: string
+		isHidden
+		lineageTag: a911e151-6262-4e4c-a4b6-c07b9f877fd0
+		summarizeBy: none
+		sourceColumn: objednavka_rozpusteni
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CisloUcet_rozpusteni
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8d8f5ecd-2440-48cb-bdce-131321e40336
+		summarizeBy: sum
+		sourceColumn: CisloUcet_rozpusteni
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CastkaZust_rozpusteni
+		dataType: double
+		isHidden
+		lineageTag: 51ef05ea-e886-4810-9f3f-e04c6592b560
+		summarizeBy: sum
+		sourceColumn: CastkaZust_rozpusteni
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Popis_rozpusteni
+		dataType: string
+		isHidden
+		lineageTag: 12f567e6-a160-48c3-a159-522906a45d78
+		summarizeBy: none
+		sourceColumn: Popis_rozpusteni
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mesic_denik_rozpusteni
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 41104654-c779-4635-af18-62379620c259
+		summarizeBy: sum
+		sourceColumn: Mesic_denik_rozpusteni
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rok_denik_rozpusteni
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 05e47b83-a189-4780-b532-aa8125003b81
+		summarizeBy: sum
+		sourceColumn: Rok_denik_rozpusteni
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Spolecnost_rozpusteni
+		dataType: string
+		isHidden
+		lineageTag: abd7e534-9449-49b0-ad3c-f92b5b21f1b9
+		summarizeBy: none
+		sourceColumn: Spolecnost_rozpusteni
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column iprocId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: af7ff6db-9c24-4896-bd1e-fa2a0644c063
+		summarizeBy: count
+		sourceColumn: iprocId
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column internalInvoiceNumber
+		dataType: string
+		isHidden
+		lineageTag: 89745150-6c10-49e6-986b-4e9468016845
+		summarizeBy: none
+		sourceColumn: internalInvoiceNumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tas_hodnota
+		dataType: double
+		isHidden
+		lineageTag: 846b257f-b03e-4a3f-8767-3f85898a638c
+		summarizeBy: sum
+		sourceColumn: tas_hodnota
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column invoiceReferenceNumber
+		dataType: string
+		isHidden
+		lineageTag: aea49219-e391-4aa9-9f97-e88a5c5f3999
+		summarizeBy: none
+		sourceColumn: invoiceReferenceNumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column iprocIdPO
+		dataType: string
+		isHidden
+		lineageTag: a5b803a6-1034-4ef3-beb8-a4d6a9b4e498
+		summarizeBy: none
+		sourceColumn: iprocIdPO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ICO_faktury_tas
+		dataType: string
+		isHidden
+		lineageTag: 8d9e7213-ea62-4697-8182-c9f27a72e9f1
+		summarizeBy: none
+		sourceColumn: ICO_faktury_tas
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cislo_Helios
+		dataType: string
+		isHidden
+		lineageTag: aaa3ef92-58a6-4726-971d-670e11fb0fcf
+		summarizeBy: none
+		sourceColumn: Cislo_Helios
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column spolecnost_tas
+		dataType: string
+		isHidden
+		lineageTag: 27cf0e1a-ce8d-415c-8d61-55800afa7a82
+		summarizeBy: none
+		sourceColumn: spolecnost_tas
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dodavatel_faktury_tas
+		dataType: string
+		isHidden
+		lineageTag: 47f1cff9-75bc-4dd5-b10f-34180a956208
+		summarizeBy: none
+		sourceColumn: dodavatel_faktury_tas
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		isHidden
+		lineageTag: 26ab4795-912d-4376-a22a-316cfbd23c90
+		summarizeBy: none
+		sourceColumn: status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bd8dd232-a45b-4b7b-8aa7-1eae2e559a15
+		summarizeBy: count
+		sourceColumn: ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParovaciZnak
+		dataType: string
+		isHidden
+		lineageTag: 7a24491f-5bfc-4833-80b8-51a80cda41c5
+		summarizeBy: none
+		sourceColumn: ParovaciZnak
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DodFak
+		dataType: string
+		isHidden
+		lineageTag: cad66aa1-b19b-4e2e-bfb1-aa08a88a68b7
+		summarizeBy: none
+		sourceColumn: DodFak
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CisloTas
+		dataType: string
+		isHidden
+		lineageTag: a1d8b843-1c0a-4a81-a5c7-5931f0207dd8
+		summarizeBy: none
+		sourceColumn: CisloTas
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DodFakKV
+		dataType: string
+		isHidden
+		lineageTag: abf0f638-89e4-40b1-95a6-a128d8763da8
+		summarizeBy: none
+		sourceColumn: DodFakKV
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CisloOrg
+		dataType: string
+		isHidden
+		lineageTag: 7adc9869-87cf-464a-a6f5-ecdf7c577f84
+		summarizeBy: none
+		sourceColumn: CisloOrg
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ICO
+		dataType: string
+		isHidden
+		lineageTag: 3e4821ce-06d4-4078-b912-bc035c3f0893
+		summarizeBy: none
+		sourceColumn: ICO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatPorizeni
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 03154cb1-1c80-4aba-9ed1-915061e4331b
+		summarizeBy: none
+		sourceColumn: DatPorizeni
+
+		variation Variace
+			isDefault
+			relationship: 59507c20-57e9-4889-93f6-a22d1e0cd05d
+			defaultHierarchy: LocalDateTable_8aa31111-d823-431b-8a73-706cce558619.'Hierarchie dat'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DUZP
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 9d03d3c2-bf6d-4f8e-9bba-890b1928b8bd
+		summarizeBy: none
+		sourceColumn: DUZP
+
+		variation Variace
+			isDefault
+			relationship: 45d60842-0a3c-4251-a2d8-7339fdde4642
+			defaultHierarchy: LocalDateTable_c2a896d4-2ad5-4039-ac75-2f52cc7f78b0.'Hierarchie dat'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SumaKcBezDPH
+		dataType: double
+		isHidden
+		lineageTag: d62b9fe7-978a-41f0-a303-f1fe2eff7836
+		summarizeBy: sum
+		sourceColumn: SumaKcBezDPH
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NavaznaObjednavka
+		dataType: string
+		isHidden
+		lineageTag: 7afb6333-91cd-48bd-bd76-5dcb4332b827
+		summarizeBy: none
+		sourceColumn: NavaznaObjednavka
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rok_faktury_helios
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a4350ea0-4c44-4ad6-8349-a8d9ca94cf18
+		summarizeBy: sum
+		sourceColumn: Rok_faktury_helios
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mesic_faktury_helios
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6e2a1ca8-a70a-408a-b9ab-9928dca17eb0
+		summarizeBy: sum
+		sourceColumn: Mesic_faktury_helios
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Text3
+		dataType: string
+		isHidden
+		lineageTag: cbb8e728-d4dc-4d86-8c6d-91f6d6970bf5
+		summarizeBy: none
+		sourceColumn: Text3
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column spolecnost_helios
+		dataType: string
+		isHidden
+		lineageTag: 38cea390-f662-4f96-b5bc-d9114aa098c5
+		summarizeBy: none
+		sourceColumn: spolecnost_helios
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column stav
+		dataType: string
+		isHidden
+		lineageTag: a4b1af4a-b5ae-4078-997a-209bebdab44b
+		summarizeBy: none
+		sourceColumn: stav
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column castka_dohadu
+		dataType: double
+		isHidden
+		lineageTag: 337e1331-8f45-4495-ab0f-9ef4081aaf29
+		summarizeBy: sum
+		sourceColumn: castka_dohadu
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column POkratke
+		dataType: string
+		isHidden
+		lineageTag: 9f378724-5952-4505-b670-eef580100d9e
+		summarizeBy: none
+		sourceColumn: POkratke
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'id 2'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d570f767-2817-473d-a9fc-d9b404dcc3db
+		summarizeBy: sum
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_order
+		dataType: string
+		isHidden
+		lineageTag: f40dcdbd-f630-421a-a24f-e14086d42ca3
+		summarizeBy: none
+		sourceColumn: job_order
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nakladovy_okruh
+		dataType: string
+		isHidden
+		lineageTag: 2a084bfe-5a43-4e94-83ad-816aa324009e
+		summarizeBy: none
+		sourceColumn: nakladovy_okruh
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_objednavky
+		dataType: string
+		isHidden
+		lineageTag: 39574eac-376c-415f-8f73-b8a94bc4e110
+		summarizeBy: none
+		sourceColumn: status_objednavky
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column postponedDeliveryDate
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 543cf0db-6e47-4563-84c1-112809c37181
+		summarizeBy: none
+		sourceColumn: postponedDeliveryDate
+
+		variation Variace
+			isDefault
+			relationship: 8dbfdd18-c0d4-4727-a85e-9f823fd708ee
+			defaultHierarchy: LocalDateTable_57f628f2-d604-4377-ba98-d91921f6e56b.'Hierarchie dat'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dohady = m
+		mode: import
+		source =
+				let
+				    Zdroj = Sql.Database("10.211.12.85\NOE", "pbi_zdroj"),
+				    Vlastní1 = Zdroj{[Schema="dbo",Item="dohady"]}[Data]
+				in
+				    Vlastní1
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigace
+
+	annotation PBI_ResultType = Table
+

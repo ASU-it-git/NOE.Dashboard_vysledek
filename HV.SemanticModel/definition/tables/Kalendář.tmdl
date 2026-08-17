@@ -1,0 +1,134 @@
+table Kalendář
+	lineageTag: efe29264-e04a-4654-9f15-28b7593f591f
+
+	column Date
+		formatString: General Date
+		lineageTag: 40bd5e16-2497-414f-9b02-03ecd24e4c04
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variace
+			isDefault
+			relationship: 92140b6b-f638-4dbd-abce-9282dbcad89b
+			defaultHierarchy: LocalDateTable_b0d61497-2c03-4d61-993f-83558af92ad2.'Hierarchie dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rok
+		formatString: 0
+		lineageTag: 6831c1bd-4d71-4412-8440-b0191a927cd7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Rok]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kvartál
+		lineageTag: ea2d1e49-afca-48cb-a1f4-a6c696df9cb0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Kvartál]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Číslo měsíce'
+		formatString: 0
+		lineageTag: fcb8bae2-23b3-43bd-b967-48c159b09eac
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Číslo měsíce]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Měsíc
+		lineageTag: 68e0cb92-4f31-4857-8ac6-0828d432dff8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Měsíc]
+		sortByColumn: 'Číslo měsíce'
+
+		annotation SummarizationSetBy = Automatic
+
+	column RokMěsíc
+		lineageTag: 4633f6e1-cbd9-4ea8-b25b-723f643476dd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [RokMěsíc]
+		sortByColumn: Pořadí
+
+		annotation SummarizationSetBy = Automatic
+
+	column MěsícROK
+		lineageTag: 958435c0-98e9-468b-87f6-073711da30d6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MěsícROK]
+		sortByColumn: 'Číslo měsíce'
+
+		annotation SummarizationSetBy = Automatic
+
+	column KvartalRok
+		lineageTag: 3233ff6b-55ac-44af-9971-7d4f7a5605e7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [KvartalRok]
+		sortByColumn: Kvartál
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pořadí
+		formatString: 0
+		lineageTag: 43160f00-8630-4c8e-ae53-dfedb0bcbf7c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Pořadí]
+
+		annotation SummarizationSetBy = Automatic
+
+	column KvartalPoradi
+		formatString: 0
+		lineageTag: 722e2978-f419-4026-b28e-8e33fbd5e2a8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [KvartalPoradi]
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Rok Hierarchie'
+		lineageTag: 8c9fb602-49ae-4aeb-afa0-d5eb9a5c454c
+
+		level Rok
+			lineageTag: c141c4ea-e494-409c-88b5-40273d17f24b
+			column: Rok
+
+		level Kvartál
+			lineageTag: 534e7506-9a66-4658-887f-68fa3f507a64
+			column: Kvartál
+
+		level Měsíc
+			lineageTag: c9705c36-8a75-4e67-af0e-1bed216a3374
+			column: Měsíc
+
+	partition Kalendář = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    FILTER(
+				        CALENDAR(DATE(2020,1,1), EOMONTH(TODAY(),0)),
+				        DAY([Date]) = 1
+				    ),
+				    "Rok", YEAR([Date]),
+				    "Kvartál", "Q" & FORMAT([Date], "Q"),
+				    "Číslo měsíce", MONTH([Date]),
+				    "Měsíc", FORMAT([Date], "MMMM"),
+				    "RokMěsíc", FORMAT([Date], "YYYY-MM"),
+				    "MěsícROK", FORMAT([Date], "MMMM YYYY"),
+				    "KvartalRok", "Q" & FORMAT([Date], "Q YYYY"),
+				    "Pořadí", DATEDIFF(DATE(2020,1,1), [Date], MONTH) + 1,
+				    "KvartalPoradi", YEAR([Date]) * 4 + QUARTER([Date])
+				)
+
+	annotation PBI_Id = 7e0da00a04ea47e693ccf3c22668550b
+

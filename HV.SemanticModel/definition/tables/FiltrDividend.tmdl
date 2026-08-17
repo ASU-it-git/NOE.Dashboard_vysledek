@@ -1,0 +1,53 @@
+table FiltrDividend
+	isHidden
+	lineageTag: 2536f314-545c-46c1-bea6-92e47f604f36
+
+	measure 'text EBIT' =
+			
+			SELECTEDVALUE('FiltrEBIT'[Typ], "HV po zdanění")
+		isHidden
+		lineageTag: 52801924-7687-49e7-a87d-2aef4a95f186
+
+		changedProperty = IsHidden
+
+	column Název
+		dataType: string
+		isHidden
+		lineageTag: 0716916b-775b-4bd4-b30d-90c509728fc4
+		summarizeBy: none
+		sourceColumn: Název
+		sortByColumn: Pořadí
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pořadí
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22e975ab-4439-4ae6-8b8c-af3d0536fb06
+		summarizeBy: none
+		sourceColumn: Pořadí
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FiltrDividend = m
+		mode: import
+		source =
+				let
+				    Zdroj = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WckqtUkjJLMtMSc1LUdJRMlKK1YlWCjvSm1qSd2Q2soyhUmwsAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Název = _t, Pořadí = _t]),
+				    #"Změněný typ" = Table.TransformColumnTypes(Zdroj,{{"Název", type text}, {"Pořadí", Int64.Type}})
+				in
+				    #"Změněný typ"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigace
+

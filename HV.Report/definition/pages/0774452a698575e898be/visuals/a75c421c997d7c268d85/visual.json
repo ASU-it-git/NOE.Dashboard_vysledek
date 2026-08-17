@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "a75c421c997d7c268d85",
+  "position": {
+    "x": 0,
+    "y": 58.333333333333336,
+    "z": 0,
+    "height": 661.66666666666674,
+    "width": 1280,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Zakazky"
+                    }
+                  },
+                  "Property": "typ_cinnosti"
+                }
+              },
+              "queryRef": "Zakazky.typ_cinnosti",
+              "nativeQueryRef": "typ_cinnosti"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v_hv"
+                    }
+                  },
+                  "Property": "CisloUcet"
+                }
+              },
+              "queryRef": "v_hv.CisloUcet",
+              "nativeQueryRef": "CisloUcet"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "v_hv"
+                        }
+                      },
+                      "Property": "SumaCastkaZust"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(v_hv.SumaCastkaZust)",
+              "nativeQueryRef": "Součet hodnot: SumaCastkaZust"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Zakazky"
+                  }
+                },
+                "Property": "typ_cinnosti"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

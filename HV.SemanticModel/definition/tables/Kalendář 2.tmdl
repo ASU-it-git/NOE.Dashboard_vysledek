@@ -1,0 +1,51 @@
+table 'Kalendář 2'
+	isHidden
+	lineageTag: d6f0e2ef-3a89-45dc-a3ff-47b4161f821d
+
+	column Kalendář
+		isHidden
+		lineageTag: 3a7642ef-173f-4979-bd1a-a96e0b0b06a2
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Pořadí Kalendář'
+
+		relatedColumnDetails
+			groupByColumn: 'Pole Kalendář'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pole Kalendář'
+		isHidden
+		lineageTag: d361e912-a873-45aa-aba4-6339c10abb68
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Pořadí Kalendář'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pořadí Kalendář'
+		isHidden
+		formatString: 0
+		lineageTag: 16d735fe-6222-4d3b-b1ea-dd08875429a7
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Kalendář 2' = calculated
+		mode: import
+		source =
+				{
+				    ("Rok", NAMEOF('Kalendář'[Rok]), 0),
+				    ("Čtvrtletí", NAMEOF('Kalendář'[KvartalRok]), 1),
+				    ("Měsíc", NAMEOF('Kalendář'[MěsícROK]), 2)
+				}
+
+	annotation PBI_Id = 24788ee493984bb5a0d9cee838433329
+

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "42d023887e40cce82d06",
+  "displayName": "Celkový přehled",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "194L"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'ChatGPT Image 19. 2. 2026 23_48_29.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "ChatGPT_Image_19._2._2026_23_46835311239301193.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "55D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "efa36d693b589e90922e",
+      "target": "eb385c0bbadd93653a10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "efa36d693b589e90922e",
+      "target": "1c5efc1a985ceb8db69e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "efa36d693b589e90922e",
+      "target": "2f320af7007beab96a74",
+      "type": "NoFilter"
+    }
+  ]
+}

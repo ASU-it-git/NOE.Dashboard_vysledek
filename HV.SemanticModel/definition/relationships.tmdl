@@ -1,0 +1,102 @@
+relationship b8179dc9-4574-4b31-986c-f64fbd121159
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dohady.deliveryDateTo
+	toColumn: LocalDateTable_57981a71-733f-4c4a-b99f-9c20a38dc25f.Date
+
+relationship 8b91488d-2f22-3036-5e06-fbacc9a4b844
+	crossFilteringBehavior: bothDirections
+	fromColumn: dohady.spolecnost_objednavky
+	toColumn: spolecnosti.Zkratka_TAS
+
+relationship 8dbfdd18-c0d4-4727-a85e-9f823fd708ee
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dohady.postponedDeliveryDate
+	toColumn: LocalDateTable_57f628f2-d604-4377-ba98-d91921f6e56b.Date
+
+relationship 35129e9e-70e2-4c9c-aad2-84f1e844ba4d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dohady.DatumPripad_dohad
+	toColumn: LocalDateTable_a9e30365-dfc5-455a-a434-1a1eadfa2870.Date
+
+relationship 2e940c68-3029-4f31-94ba-280b200e4fd8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dohady.DatumPripad_rozpusteni
+	toColumn: LocalDateTable_947fc4d4-4192-466c-82c3-8532baa6a169.Date
+
+relationship 59507c20-57e9-4889-93f6-a22d1e0cd05d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dohady.DatPorizeni
+	toColumn: LocalDateTable_8aa31111-d823-431b-8a73-706cce558619.Date
+
+relationship 45d60842-0a3c-4251-a2d8-7339fdde4642
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dohady.DUZP
+	toColumn: LocalDateTable_c2a896d4-2ad5-4039-ac75-2f52cc7f78b0.Date
+
+relationship 2afa4128-8389-4352-a2c4-955aca774986
+	joinOnDateBehavior: datePartOnly
+	fromColumn: v_hv.Datum
+	toColumn: LocalDateTable_8300072d-4380-48fb-80a9-a60deda09b14.Date
+
+relationship 92140b6b-f638-4dbd-abce-9282dbcad89b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Kalendář.Date
+	toColumn: LocalDateTable_b0d61497-2c03-4d61-993f-83558af92ad2.Date
+
+relationship 4cecb438-4bd5-8b94-7d4c-4ce6034d3abc
+	fromColumn: v_hv.Rok-Mesic
+	toColumn: Kalendář.RokMěsíc
+
+relationship 02623de6-dfef-90d3-d142-5879e93cd9d6
+	crossFilteringBehavior: bothDirections
+	fromColumn: Oprávnění.spolecnost
+	toColumn: spolecnosti.Zkratka_TAS
+
+relationship 356d31e7-2b77-1207-d4b2-1c2c5ba36a1d
+	fromColumn: v_hv.CisloUcet
+	toColumn: Účty.Účet
+
+relationship 61705e7f-be93-46e9-ac8e-aeb86a45ecf6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Kalendář_budget.Date
+	toColumn: LocalDateTable_9b0e8030-0208-450b-a859-8ac6f107b9e1.Date
+
+relationship 8c05b2c2-bc01-f575-dba6-cad051ee9339
+	fromColumn: Budget.Rok-měsíc
+	toColumn: Kalendář_budget.RokMěsíc
+
+relationship 6494cabb-abe5-8958-cce2-b97f225efd0b
+	fromColumn: skutečnost_agr.Rok-Mesic
+	toColumn: Kalendář_budget.RokMěsíc
+
+relationship AutoDetected_5753779f-e3bc-4ae0-97be-81db2168f050
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: FiltrDividend.Pořadí
+	toColumn: Položky.Pořadí
+
+relationship 66b6de6b-2f85-dba5-9de8-7d100ca796f9
+	fromColumn: skutečnost_agr.Položka
+	toColumn: Položky.Položka
+
+relationship 0c91470d-0de8-931c-3f43-e8c4ac132090
+	fromColumn: skutečnost_agr.Spolecnost
+	toColumn: spolecnosti.Zkratka_TAS
+
+relationship AutoDetected_8ce5e37c-c56c-4f62-9fee-b526f239647c
+	fromColumn: Budget.Položka
+	toColumn: Položky.Položka
+
+relationship 76fb61c5-2657-352e-497e-af7065155a24
+	toCardinality: many
+	fromColumn: v_hv.CisloZakazky
+	toColumn: 'Zakazky Budget'.CisloZakazky
+
+relationship fea548ee-66d0-d817-4a64-c7f737d5a626
+	fromColumn: v_hv.Spolecnost
+	toColumn: spolecnosti.Zkratka_TAS
+
+relationship 3e4ebb37-0f38-b75c-79d7-29c32985cb72
+	fromColumn: Budget.Společnost
+	toColumn: spolecnosti.Zkratka_TAS
+

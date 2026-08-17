@@ -1,0 +1,86 @@
+table Oprávnění
+	isHidden
+	lineageTag: 966e0128-aa3b-4b53-8dd8-6ed4f4671ec9
+
+	column user
+		dataType: string
+		isHidden
+		lineageTag: 6b8c0414-8d32-43d1-a550-a78dc1364284
+		summarizeBy: none
+		sourceColumn: user
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column report
+		dataType: string
+		isHidden
+		lineageTag: d9a2245d-d63f-4ace-8979-1f7ad1048d09
+		summarizeBy: none
+		sourceColumn: report
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column spolecnost
+		dataType: string
+		isHidden
+		lineageTag: 7b1c2b9a-1c50-4ce0-94f5-682f21cd5f34
+		summarizeBy: none
+		sourceColumn: spolecnost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: string
+		isHidden
+		lineageTag: 5a5b3a50-1fd8-4635-8de0-215bfc34884a
+		summarizeBy: none
+		sourceColumn: data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column role
+		dataType: string
+		isHidden
+		lineageTag: 514f9a06-98d3-47ce-9b5c-e52c06ec67af
+		summarizeBy: none
+		sourceColumn: role
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b1871909-afc1-40fd-a158-875473aa1702
+		summarizeBy: sum
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Oprávnění = m
+		mode: import
+		source =
+				let
+				    Zdroj = Sql.Database("10.211.12.85\NOE", "pbi_zdroj"),
+				    #"Seznam DB_Sheet" = Zdroj{[Schema="dbo",Item="opravneni"]}[Data]
+				in
+				    #"Seznam DB_Sheet"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigace
+
+	annotation PBI_ResultType = Table
+

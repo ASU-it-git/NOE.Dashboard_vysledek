@@ -1,0 +1,97 @@
+table skutečnost_agr
+	lineageTag: d69d831d-a09b-4652-8ca5-690c9ccac0aa
+
+	column 'Zakazky Budget.TypCinnosti'
+		dataType: string
+		lineageTag: 058bf8c4-f89d-4f53-a563-fa9d3f559420
+		summarizeBy: none
+		sourceColumn: Zakazky Budget.TypCinnosti
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rok-Mesic
+		dataType: string
+		lineageTag: 7df58278-0513-441c-902b-9b164b671ad9
+		summarizeBy: none
+		sourceColumn: Rok-Mesic
+
+		annotation SummarizationSetBy = Automatic
+
+	column Spolecnost
+		dataType: string
+		lineageTag: 69d20f5f-4761-4ecd-91a8-3a68f2897646
+		summarizeBy: none
+		sourceColumn: Spolecnost
+
+		annotation SummarizationSetBy = Automatic
+
+	column Účet
+		dataType: string
+		lineageTag: ee0cf916-c9a1-4a18-b644-8541dd6d5828
+		summarizeBy: none
+		sourceColumn: Účet
+
+		annotation SummarizationSetBy = Automatic
+
+	column Částka
+		dataType: double
+		lineageTag: be9bd560-c07d-4d29-9d84-d90a1342f1c2
+		summarizeBy: sum
+		sourceColumn: Částka
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Položka
+		dataType: string
+		lineageTag: d7266720-00be-4b1d-b28c-68a1fd233456
+		summarizeBy: none
+		sourceColumn: Položka
+
+		annotation SummarizationSetBy = Automatic
+
+	partition skutečnost_agr = m
+		mode: import
+		source =
+				let
+				    Zdroj = Sql.Database("10.211.12.85\NOE", "pbi_zdroj"),
+				    Vlastní1 = Zdroj{[Schema="dbo",Item="v_denik_hv"]}[Data],
+				    #"Podmíněný sloupec je přidaný" = Table.AddColumn(Vlastní1, "Účet", each if [CisloUcet] < 600000 then "Náklady" else "Výnosy"),
+				    #"Změněný typ s národním prostředím" = Table.TransformColumnTypes(#"Podmíněný sloupec je přidaný", {{"SumaCastkaZust", type number}}, "en-US"),
+				    #"Podmíněný sloupec je přidaný1" = Table.AddColumn(#"Změněný typ s národním prostředím", "Náklady+", each if [Účet] = "Náklady" then ([SumaCastkaZust] * -1) else [SumaCastkaZust]),
+				    #"Změněný typ" = Table.TransformColumnTypes(#"Podmíněný sloupec je přidaný1",{{"Náklady+", type number}}),
+				    #"Přidané: Vlastní" = Table.AddColumn(#"Změněný typ", "Rok-Mesic", each Date.ToText(#date([Rok],[Mesic],1),"yyyy-MM")),
+				    #"Změněný typ1" = Table.TransformColumnTypes(#"Přidané: Vlastní",{{"Rok-Mesic", type text}}),
+				    #"Filtrované řádky" = Table.SelectRows(#"Změněný typ1", each ([Rok] = 2026) and ([Spolecnost] <> "SCL")),
+				    #"Sloučené dotazy1" = Table.NestedJoin(#"Filtrované řádky", {"CisloUcet"}, Účty, {"Účet"}, "Skupina ASETA", JoinKind.LeftOuter),
+				    #"Rozbalené Skupina ASETA" = Table.ExpandTableColumn(#"Sloučené dotazy1", "Skupina ASETA", {"ATL / BTL"}, {"Skupina ASETA.ATL / BTL"}),
+				    #"Filtrované řádky1" = Table.SelectRows(#"Rozbalené Skupina ASETA", each ([#"Skupina ASETA.ATL / BTL"] = "ATL")),
+				    #"Odebrané sloupce2" = Table.RemoveColumns(#"Filtrované řádky1",{"Skupina ASETA.ATL / BTL"}),
+				    #"Odebrané sloupce" = Table.RemoveColumns(#"Odebrané sloupce2",{"Mesic", "CisloNakladovyOkruh", "JePartner", "Storno", "Náklady+"}),
+				    Vlastní2 = Table.TransformColumns(
+				    #"Odebrané sloupce",
+				    {{"CisloZakazky", each Text.Trim(Text.Clean(_)), type text}}
+				),
+				    Vlastní3 = Table.TransformColumns(
+				    #"Odebrané sloupce",
+				    {{"Spolecnost", each Text.Trim(Text.Clean(_)), type text}}
+				),
+				    #"Vložené: Sloučený sloupec" = Table.AddColumn(Vlastní3, "Sloučené", each Text.Combine({[Spolecnost], "-", [CisloZakazky]}), type text),
+				    #"Sloučené dotazy" = Table.NestedJoin(#"Vložené: Sloučený sloupec", {"Sloučené"}, #"Zakazky Budget", {"Sloučené"}, "Zakazky Budget", JoinKind.LeftOuter),
+				    #"Rozbalené Zakazky Budget" = Table.ExpandTableColumn(#"Sloučené dotazy", "Zakazky Budget", {"TypCinnosti"}, {"Zakazky Budget.TypCinnosti"}),
+				    #"Seskupené řádky" = Table.Group(#"Rozbalené Zakazky Budget", {"Zakazky Budget.TypCinnosti", "Rok-Mesic", "Spolecnost", "Účet"}, {{"Částka", each List.Sum([SumaCastkaZust]), type nullable number}}),
+				    #"Vložený nahrazený text" = Table.AddColumn(#"Seskupené řádky", "Nahrazený text", each Text.Replace([Zakazky Budget.TypCinnosti], "á činnost", "é náklady"), type text),
+				    #"Odebrané sloupce1" = Table.RemoveColumns(#"Vložený nahrazený text",{"Nahrazený text"}),
+				    #"Přidané: Vlastní1" = Table.AddColumn(#"Odebrané sloupce1", "Položka", each if [Zakazky Budget.TypCinnosti] = "Provozní režie" then "Provozní režie"
+				else if [Zakazky Budget.TypCinnosti] = "Správní režie" then "Správní režie"
+				else if [Zakazky Budget.TypCinnosti] = "Přímá činnost" and [Účet] = "Náklady" then "Přímé náklady"
+				else if [Zakazky Budget.TypCinnosti] = "Přímá činnost" and [Účet] = "Výnosy" then "Přímé výnosy"
+				else null)
+				in
+				    #"Přidané: Vlastní1"
+
+	annotation PBI_NavigationStepName = Navigace
+
+	annotation PBI_ResultType = Table
+
